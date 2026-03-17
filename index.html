@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="House of Smith - Ultimate Y2K Minimalist Streetwear. Mendefinisikan ulang esensi pakaian urban masa depan.">
+    <meta name="theme-color" content="#FAFF00">
+    <title>HOUSE OF SMITH | Ultimate Edition V2</title>
+    
+    <!-- ======================================================================
+         [1] IMPORT FONT EKSTERNAL (GOOGLE FONTS)
+         ====================================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600;1,800&display=swap" rel="stylesheet">
+    
+    <!-- ======================================================================
+         [2] IMPORT LIBRARIES (TAILWIND & LUCIDE ICONS)
+         ====================================================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- ======================================================================
+         [3] KONFIGURASI TAILWIND CSS
+         ====================================================================== -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', 
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-yellow': '#FAFF00',
+                        'brand-black': '#000000',
+                        'brand-white': '#FFFFFF',
+                        'gray-950': '#050505',
+                        'gray-900': '#111111',
+                        'gray-800': '#1F1F1F',
+                        'gray-700': '#333333',
+                        'gray-200': '#E5E5E5',
+                        'gray-100': '#F5F5F5',
+                        'gray-50': '#FAFAFA',
+                    },
+                    fontFamily: {
+                        'body': ['Inter', 'sans-serif'], 
+                        'heading': ['Anton', 'sans-serif'],
+                        'elegant': ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 15s linear infinite',
+                        'fade-in': 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'marquee': 'marquee 30s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        fadeInUp: { '0%': { opacity: '0', transform: 'translateY(40px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-100%)' } },
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } }
+                    },
+                    aspectRatio: {
+                        '3/4': '3 / 4',
+                        '4/5': '4 / 5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ======================================================================
+         [4] KUSTOMISASI CSS VANILLA
+         ====================================================================== -->
+    <style>
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+            transition: background-color 0.4s ease, color 0.4s ease; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #FFFFFF; border-left: 2px solid #E5E5E5; }
+        .dark ::-webkit-scrollbar-track { background: #050505; border-left: 2px solid #1F1F1F; }
+        ::-webkit-scrollbar-thumb { background: #000000; border: 2px solid #FFFFFF; }
+        .dark ::-webkit-scrollbar-thumb { background: #333333; border: 2px solid #050505; }
+        ::-webkit-scrollbar-thumb:hover { background: #FAFF00; border-color: #000000; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #FAFF00; border-color: #000000; }
+
+        .text-outline { -webkit-text-stroke: 1.5px #000000; color: transparent; }
+        .dark .text-outline { -webkit-text-stroke: 1.5px #FFFFFF; color: transparent; }
+        .text-outline-yellow { -webkit-text-stroke: 1.5px #FAFF00; color: transparent; }
+        .text-balance { text-wrap: balance; }
+
+        .page-section { display: none; width: 100%; min-height: 100vh; animation: fadeIn 0.5s ease-out; }
+        .page-section.active { display: block; }
+
+        .reveal-item { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .is-revealed { opacity: 1; transform: translate(0, 0); }
+
+        .auth-input { 
+            width: 100%; padding: 1.25rem 1.25rem; border: 2px solid #000000; 
+            background: #FFFFFF; color: #000000; border-radius: 0px; outline: none; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 600; font-size: 0.875rem;
+        }
+        .auth-input:focus { background-color: #FAFF00; box-shadow: 6px 6px 0px #000000; transform: translate(-2px, -2px); }
+        .dark .auth-input { background: #111111; border-color: #333333; color: #FFFFFF; }
+        .dark .auth-input:focus { background-color: #050505; border-color: #FAFF00; box-shadow: 6px 6px 0px #FAFF00; transform: translate(-2px, -2px); }
+
+        .btn-brutal {
+            display: inline-flex; align-items: center; justify-content: center;
+            font-family: 'Inter', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 1.25rem 2.5rem; border: 2px solid #000; background: #fff; color: #000;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; position: relative;
+            box-shadow: 6px 6px 0px #000;
+        }
+        .btn-brutal:hover { background: #FAFF00; transform: translate(-2px, -2px); box-shadow: 8px 8px 0px #000; }
+        .btn-brutal:active { transform: translate(6px, 6px); box-shadow: 0px 0px 0px #000; }
+        
+        .dark .btn-brutal { background: #000; color: #fff; border-color: #FAFF00; box-shadow: 6px 6px 0px #FAFF00; }
+        .dark .btn-brutal:hover { background: #FAFF00; color: #000; border-color: #FAFF00; box-shadow: 8px 8px 0px #FAFF00; }
+        .dark .btn-brutal:active { box-shadow: 0px 0px 0px #FAFF00; transform: translate(6px, 6px); }
+
+        .product-card { position: relative; cursor: pointer; display: flex; flex-direction: column; height: 100%; transition: all 0.3s ease; }
+        .product-img-wrapper { 
+            position: relative; width: 100%; aspect-ratio: 3/4; background-color: #F5F5F5; 
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+            border: 2px solid #E5E5E5; transition: all 0.4s ease;
+        }
+        .dark .product-img-wrapper { background-color: #0A0A0A; border-color: #1F1F1F; }
+        
+        .product-img-wrapper img { width: 100%; height: 100%; object-fit: contain; padding: 2rem; mix-blend-mode: multiply; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .dark .product-img-wrapper img { mix-blend-mode: normal; }
+        .product-card:hover .product-img-wrapper { border-color: #000; box-shadow: 4px 4px 0px #000; transform: translate(-2px, -2px); }
+        .dark .product-card:hover .product-img-wrapper { border-color: #FAFF00; box-shadow: 4px 4px 0px #FAFF00; }
+        .product-card:hover .product-img-wrapper img { transform: scale(1.1); }
+        
+        .quick-add-btn {
+            position: absolute; bottom: 1.5rem; right: 1.5rem; width: 3rem; height: 3rem;
+            background: #fff; border: 2px solid #000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: translateY(15px); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 10;
+        }
+        .dark .quick-add-btn { background: #000; border-color: #FAFF00; color: #FAFF00; }
+        .product-card:hover .quick-add-btn { opacity: 1; transform: translateY(0); }
+        .quick-add-btn:hover { background: #FAFF00; color: #000; transform: scale(1.15) !important; }
+
+        .masonry-grid { column-count: 1; column-gap: 1.5rem; }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; position: relative; overflow: hidden; border: 4px solid #000; }
+        .dark .masonry-item { border-color: #333; }
+        .masonry-item img { width: 100%; height: auto; display: block; transition: transform 0.8s ease; filter: grayscale(100%); }
+        .masonry-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+
+        .ticket-wrapper { background: #000; border: 2px solid #333; padding: 2.5rem; position: relative; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; }
+        .dark .ticket-wrapper { background: #0A0A0A; border-color: #1F1F1F; }
+        .ticket-wrapper:hover { border-color: #FAFF00; box-shadow: 12px 12px 0px #FAFF00; transform: translate(-6px, -6px); }
+        .ticket-cutout-left { position: absolute; left: -12px; top: 50%; transform: translateY(-50%); width: 24px; height: 48px; background: #FFF; border-radius: 0 24px 24px 0; border: 2px solid #333; border-left: none; transition: border-color 0.4s ease; }
+        .dark .ticket-cutout-left { background: #000; border-color: #1F1F1F; }
+        .ticket-wrapper:hover .ticket-cutout-left { border-color: #FAFF00; }
+        
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: fadeIn 0.4s ease-in-out; }
+
+        #global-loader { position: fixed; inset: 0; background: #050505; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.6s ease; }
+        .tooltip .tooltip-text { visibility: hidden; opacity: 0; transition: all 0.3s; }
+        .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; transform: translateY(-5px); }
+
+        .admin-table th { background: #F5F5F5; color: #000; text-transform: uppercase; font-family: 'Anton', sans-serif; padding: 16px; border-bottom: 2px solid #E5E5E5; text-align: left; letter-spacing: 0.1em; }
+        .dark .admin-table th { background: #111; color: #FAFF00; border-bottom: 2px solid #333; }
+        .admin-table td { padding: 16px; border-bottom: 1px solid #E5E5E5; font-size: 0.875rem;}
+        .dark .admin-table td { border-bottom: 1px solid #222; color: #E5E5E5; }
+
+        .prose-legal h2 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 2.5rem; margin-top: 3rem; margin-bottom: 1rem; color: inherit; }
+        .prose-legal h3 { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 1.5rem; margin-top: 2rem; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .prose-legal p { font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.8; margin-bottom: 1.5rem; font-weight: 500; color: #4B5563; }
+        .dark .prose-legal p { color: #9CA3AF; }
+        .prose-legal ul { list-style-type: square; padding-left: 1.5rem; margin-bottom: 1.5rem; font-weight: 500; color: #4B5563; }
+        .dark .prose-legal ul { color: #9CA3AF; }
+        .prose-legal li { margin-bottom: 0.5rem; }
+
+    </style>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white selection:bg-brand-yellow selection:text-black font-body overflow-x-hidden">
+
+    <!-- ======================================================================
+         [PRELOADER] Tampilan pemuatan awal sebelum website terbuka
+         ====================================================================== -->
+    <div id="global-loader">
+        <h1 class="font-heading text-7xl md:text-9xl text-white tracking-tighter mb-6 animate-pulse">SMITH</h1>
+        <div class="w-64 md:w-96 h-2 bg-gray-800 relative overflow-hidden border border-gray-700">
+            <div class="absolute top-0 left-0 h-full bg-brand-yellow w-1/2 animate-[marquee_1s_ease-in-out_infinite]"></div>
+        </div>
+        <p class="text-brand-yellow text-[10px] md:text-xs font-mono mt-6 uppercase tracking-[0.4em]">Memuat Database V.26</p>
+    </div>
+
+    <!-- ======================================================================
+         [HEADER] 1. PROMO BAR (Top)
+         ====================================================================== -->
+    <div class="w-full bg-brand-yellow text-black text-center py-1.5 md:py-2 text-[9px] md:text-[11px] font-black tracking-[0.25em] uppercase cursor-pointer hover:bg-white hover:text-black transition-colors z-50 relative border-b-2 border-black" onclick="window.switchPage('shop')">
+        [ SYS.ON ] /// BEBAS BIAYA PENGIRIMAN GLOBAL UNTUK PESANAN DI ATAS RP 1.500.000 /// KLIK UNTUK MEMULAI EKSPLORASI
+    </div>
+
+    <!-- ======================================================================
+         [HEADER] 2. NAVBAR HORIZONTAL (Mendukung Mega Menu & Sticky)
+         ====================================================================== -->
+    <header id="main-header" class="w-full sticky top-0 z-40 bg-white/95 dark:bg-black/95 backdrop-blur-lg border-b-2 border-gray-200 dark:border-[#222] transition-all duration-300 shadow-sm">
+        <div class="max-w-[1800px] mx-auto px-4 md:px-8 lg:px-12 h-20 md:h-24 flex justify-between items-center">
+            
+            <!-- Area Kiri: Logo Utama -->
+            <div class="flex items-center gap-4 cursor-pointer group" onclick="window.switchPage('home')">
+                <div class="hidden md:flex w-10 h-10 bg-brand-yellow border-2 border-black items-center justify-center transform group-hover:rotate-90 transition-transform duration-500 shadow-[2px_2px_0_#000] dark:shadow-[2px_2px_0_#FFF]">
+                    <i data-lucide="asterisk" class="w-6 h-6 text-black"></i>
+                </div>
+                <h1 class="font-heading text-4xl md:text-5xl tracking-tighter uppercase leading-none group-hover:text-transparent group-hover:text-outline transition-all dark:group-hover:text-outline text-black dark:text-white">
+                    SMITH
+                </h1>
+            </div>
+
+            <!-- Area Tengah: Navigasi Desktop & Mega Menu Dropdown -->
+            <nav class="hidden lg:flex items-center gap-10">
+                <div class="relative group">
+                    <button onclick="window.switchPage('shop')" class="font-black text-sm uppercase tracking-[0.15em] text-gray-800 dark:text-gray-200 hover:text-brand-yellow dark:hover:text-brand-yellow transition-colors flex items-center gap-1.5 py-8">
+                        Katalog <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180"></i>
+                    </button>
+                    <!-- Mega Menu Panel -->
+                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 w-[750px] bg-white dark:bg-black border-4 border-black dark:border-[#333] shadow-[12px_12px_0_#000] dark:shadow-[12px_12px_0_#FAFF00] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-10 grid grid-cols-3 gap-10 pointer-events-none group-hover:pointer-events-auto">
+                        
+                        <!-- Kolom 1: Kategori Utama -->
+                        <div class="col-span-1 flex flex-col gap-4">
+                            <h4 class="font-heading text-2xl uppercase mb-3 border-b-4 border-brand-yellow w-fit pb-1 text-black dark:text-white">Kategori</h4>
+                            <button onclick="window.executeSearch('Tops')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">Atasan / Tops</button>
+                            <button onclick="window.executeSearch('Bottoms')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">Bawahan / Bottoms</button>
+                            <button onclick="window.executeSearch('Outerwear')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">Luaran / Outerwear</button>
+                            <button onclick="window.executeSearch('Accessories')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">Aksesoris / Acc</button>
+                            <button onclick="window.executeSearch('Footwear')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">Alas Kaki / Shoes</button>
+                        </div>
+                        
+                        <!-- Kolom 2: Tematik Koleksi -->
+                        <div class="col-span-1 flex flex-col gap-4">
+                            <h4 class="font-heading text-2xl uppercase mb-3 border-b-4 border-brand-yellow w-fit pb-1 text-black dark:text-white">Koleksi</h4>
+                            <button onclick="window.executeSearch('Legacy')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">The Legacy Capsule</button>
+                            <button onclick="window.executeSearch('Core')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">Core Essentials</button>
+                            <button onclick="window.executeSearch('Tech')" class="text-left text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow transition">Techwear Div.</button>
+                            <button onclick="window.switchPage('shop', 'Sale')" class="text-left text-sm font-black text-red-600 dark:text-red-500 hover:text-red-500 transition mt-4 flex items-center gap-2">Sale / Archive <i data-lucide="tag" class="w-4 h-4"></i></button>
+                        </div>
+                        
+                        <!-- Kolom 3: Sorotan Produk Terbaru -->
+                        <div class="col-span-1 bg-gray-50 dark:bg-[#1A1A1A] p-5 border border-gray-200 dark:border-[#333] flex flex-col justify-between group/highlight cursor-pointer transition-shadow hover:border-black dark:hover:border-brand-yellow" onclick="window.openProductPage('o01')">
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="text-[10px] font-black text-black dark:text-black bg-brand-yellow px-2 py-1 uppercase tracking-widest">Rilis Baru</p>
+                                </div>
+                                <h5 class="font-heading text-xl uppercase leading-tight mb-4 text-black dark:text-white group-hover/highlight:text-brand-yellow transition-colors">Slowburn Tactical Vest</h5>
+                                <div class="overflow-hidden border border-gray-200 dark:border-[#333] mb-4 bg-white dark:bg-black p-2">
+                                    <img src="https://images.unsplash.com/photo-1578587018452-892bace13f48?q=80&w=400" class="w-full h-32 object-contain grayscale mix-blend-multiply dark:mix-blend-normal group-hover/highlight:grayscale-0 transition duration-500">
+                                </div>
+                            </div>
+                            <span class="text-xs font-black uppercase text-black dark:text-white underline group-hover/highlight:text-brand-yellow dark:group-hover/highlight:text-brand-yellow flex items-center gap-1">Lihat Detail <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Link Standar Lainnya -->
+                <button onclick="window.switchPage('collection')" class="font-black text-sm uppercase tracking-[0.15em] text-gray-800 dark:text-gray-200 hover:text-brand-yellow dark:hover:text-brand-yellow transition-colors py-8 relative group">
+                    Lookbook <span class="absolute bottom-6 left-0 w-0 h-1 bg-brand-yellow transition-all duration-300 group-hover:w-full"></span>
+                </button>
+                <button onclick="window.switchPage('journal')" class="font-black text-sm uppercase tracking-[0.15em] text-gray-800 dark:text-gray-200 hover:text-brand-yellow dark:hover:text-brand-yellow transition-colors py-8 relative group">
+                    Jurnal <span class="absolute bottom-6 left-0 w-0 h-1 bg-brand-yellow transition-all duration-300 group-hover:w-full"></span>
+                </button>
+                <button onclick="window.switchPage('about')" class="font-black text-sm uppercase tracking-[0.15em] text-gray-800 dark:text-gray-200 hover:text-brand-yellow dark:hover:text-brand-yellow transition-colors py-8 relative group">
+                    Entitas <span class="absolute bottom-6 left-0 w-0 h-1 bg-brand-yellow transition-all duration-300 group-hover:w-full"></span>
+                </button>
+                
+                <!-- Tombol Akses Admin Tersembunyi (Muncul jika login sbg admin) -->
+                <button id="nav-admin-btn" onclick="window.switchPage('admin')" class="hidden font-black text-sm uppercase tracking-[0.15em] text-red-600 hover:text-red-500 transition-colors py-8 flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i> OS_Admin
+                </button>
+            </nav>
+
+            <!-- Area Kanan: Aksi (Pencarian, Tema, Akun, Keranjang, Menu Mobile) -->
+            <div class="flex items-center gap-4 md:gap-6">
+                
+                <!-- Hak Cipta & Info (Desktop Only) -->
+                <div class="hidden xl:block text-[9px] font-bold text-gray-400 uppercase tracking-widest mr-4 text-right leading-tight">
+                    <p>Status: <span class="text-green-500">Aman</span></p>
+                    <p>Ver. 2.0.26</p>
+                </div>
+
+                <!-- Input Pencarian Langsung di Header (Desktop) -->
+                <div class="hidden lg:flex items-center border-b-2 border-gray-300 dark:border-gray-700 focus-within:border-black dark:focus-within:border-brand-yellow transition-colors pb-1.5 mr-2 group">
+                    <input type="text" id="nav-search-input" placeholder="INPUT QUERY..." class="bg-transparent text-sm font-bold outline-none w-28 focus:w-56 transition-all duration-400 placeholder-gray-400 dark:placeholder-gray-600 uppercase tracking-widest text-black dark:text-white" onkeypress="if(event.key === 'Enter') window.executeSearch(this.value)">
+                    <button onclick="window.executeSearch(document.getElementById('nav-search-input').value)"><i data-lucide="search" class="w-5 h-5 text-gray-500 group-focus-within:text-black dark:group-focus-within:text-brand-yellow transition-colors cursor-pointer"></i></button>
+                </div>
+
+                <!-- Tombol Ganti Tema (CSS-based toggle untuk mencegah bug re-render icon) -->
+                <button onclick="window.toggleTheme()" class="text-black dark:text-white hover:text-brand-yellow transition-transform hover:scale-110 tooltip relative bg-gray-100 dark:bg-[#111] p-2.5 rounded-full border border-gray-200 dark:border-[#333]">
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-brand-yellow"></i>
+                    <span class="tooltip-text absolute -bottom-12 left-1/2 transform -translate-x-1/2 bg-black text-brand-yellow border border-brand-yellow text-[10px] px-3 py-1.5 uppercase font-black whitespace-nowrap pointer-events-none z-50 rounded shadow-lg">Mode Tampilan</span>
+                </button>
+                
+                <!-- Tombol Akun -->
+                <button onclick="window.switchPage('auth')" class="text-black dark:text-white hover:text-brand-yellow transition-transform hover:scale-110 hidden sm:block tooltip relative bg-gray-100 dark:bg-[#111] p-2.5 rounded-full border border-gray-200 dark:border-[#333]">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                    <span class="tooltip-text absolute -bottom-12 left-1/2 transform -translate-x-1/2 bg-black text-brand-yellow border border-brand-yellow text-[10px] px-3 py-1.5 uppercase font-black whitespace-nowrap pointer-events-none z-50 rounded shadow-lg">Profil Node</span>
+                </button>
+                
+                <!-- Tombol Keranjang Belanja -->
+                <button onclick="window.toggleCart()" class="relative hover:text-brand-yellow transition-transform hover:scale-110 group bg-black text-white dark:bg-white dark:text-black p-2.5 rounded-full border-2 border-black dark:border-white shadow-[2px_2px_0_#FAFF00] dark:shadow-[2px_2px_0_#333]">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <!-- Badge jumlah item keranjang -->
+                    <span id="header-cart-badge" class="absolute -top-3 -right-3 bg-brand-yellow text-black text-[11px] font-black w-6 h-6 flex items-center justify-center border-2 border-black rounded-full scale-0 transition-transform duration-300">0</span>
+                </button>
+
+                <!-- Tombol Menu Mobile (Hanya tampil di layar kecil) -->
+                <button class="lg:hidden ml-2 hover:text-brand-yellow transition-colors p-2.5 bg-gray-100 dark:bg-[#111] border border-gray-200 dark:border-[#333] rounded-full text-black dark:text-white" onclick="window.toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6 md:w-8 md:h-8"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         [OVERLAY] MENU MOBILE (Tirai Jatuh)
+         ====================================================================== -->
+    <div id="mobile-menu" class="fixed inset-0 z-[70] bg-white dark:bg-[#050505] flex flex-col transform -translate-y-full transition-transform duration-500 ease-in-out">
+        <div class="flex justify-between items-center p-6 border-b-2 border-gray-200 dark:border-[#222]">
+            <h1 class="font-heading text-4xl uppercase tracking-tighter text-black dark:text-white">NAV_SYS</h1>
+            <button onclick="window.toggleMobileMenu()" class="border-2 border-black dark:border-[#333] p-2 hover:bg-brand-yellow hover:text-black transition-colors rounded-full bg-gray-100 dark:bg-[#111] text-black dark:text-white"><i data-lucide="x" class="w-8 h-8"></i></button>
+        </div>
+        
+        <div class="p-6 flex-1 overflow-y-auto">
+            <!-- Pencarian Mobile -->
+            <div class="flex items-center border-2 border-gray-300 dark:border-[#333] p-4 mb-10 bg-gray-50 dark:bg-[#111] rounded-xl focus-within:border-black dark:focus-within:border-brand-yellow transition-colors">
+                <i data-lucide="search" class="w-6 h-6 text-gray-500 mx-2"></i>
+                <input type="text" id="mob-search-input" placeholder="Cari Koleksi..." class="bg-transparent w-full font-bold outline-none uppercase text-sm tracking-widest text-black dark:text-white" onkeypress="if(event.key === 'Enter') { window.executeSearch(this.value); window.toggleMobileMenu(); }">
+            </div>
+            
+            <!-- Daftar Navigasi Mobile -->
+            <nav class="flex flex-col gap-6 font-heading text-5xl uppercase tracking-wide text-black dark:text-white">
+                <button onclick="window.switchPage('home'); window.toggleMobileMenu()" class="text-left hover:text-brand-yellow transition-colors border-b border-gray-100 dark:border-[#222] pb-4">Beranda</button>
+                <button onclick="window.switchPage('shop'); window.toggleMobileMenu()" class="text-left hover:text-brand-yellow transition-colors border-b border-gray-100 dark:border-[#222] pb-4">Katalog</button>
+                <button onclick="window.switchPage('collection'); window.toggleMobileMenu()" class="text-left hover:text-brand-yellow transition-colors border-b border-gray-100 dark:border-[#222] pb-4">Lookbook</button>
+                <button onclick="window.switchPage('journal'); window.toggleMobileMenu()" class="text-left hover:text-brand-yellow transition-colors border-b border-gray-100 dark:border-[#222] pb-4">Jurnal</button>
+                <button onclick="window.switchPage('about'); window.toggleMobileMenu()" class="text-left hover:text-brand-yellow transition-colors border-b border-gray-100 dark:border-[#222] pb-4">Tentang</button>
+                <button onclick="window.switchPage('faq'); window.toggleMobileMenu()" class="text-left hover:text-brand-yellow transition-colors border-b border-gray-100 dark:border-[#222] pb-4">Bantuan</button>
+                <button onclick="window.switchPage('auth'); window.toggleMobileMenu()" class="text-left text-gray-400 hover:text-brand-yellow transition-colors pt-2">Otorisasi</button>
+                
+                <!-- Tautan Admin Mobile -->
+                <button id="mob-admin-btn" onclick="window.switchPage('admin'); window.toggleMobileMenu()" class="hidden text-left text-red-600 hover:text-red-500 transition-colors bg-red-50 dark:bg-red-900/20 p-4 border border-red-200 dark:border-red-900 mt-4 rounded-xl text-3xl">
+                    <i data-lucide="shield-alert" class="inline w-8 h-8 mr-2 mb-1"></i> OS_Admin
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Status Bar Mobile -->
+        <div class="p-6 border-t-2 border-gray-200 dark:border-[#222] bg-brand-yellow text-black flex justify-between items-center font-black text-xs uppercase tracking-[0.2em]">
+            <span class="flex items-center gap-2"><div class="w-3 h-3 bg-green-500 rounded-full animate-ping"></div> Terkoneksi</span>
+            <span>OS_V.2.0.26</span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         [DRAWER] KERANJANG BELANJA (Shopping Cart Slide)
+         ====================================================================== -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full sm:w-[450px] lg:w-[500px] bg-white dark:bg-[#0A0A0A] z-[80] transform translate-x-full transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) flex flex-col border-l-2 border-gray-200 dark:border-[#222] shadow-2xl">
+        
+        <!-- Header Keranjang -->
+        <div class="p-6 border-b-2 border-gray-200 dark:border-[#222] flex justify-between items-center bg-white dark:bg-[#0A0A0A] text-black dark:text-white">
+            <div class="flex items-center gap-3">
+                <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                <h2 class="font-heading text-3xl uppercase tracking-wide mt-1">Tas Belanja</h2>
+            </div>
+            <button onclick="window.toggleCart()" class="p-2 hover:bg-gray-100 dark:hover:bg-[#222] transition rounded-full text-gray-500 hover:text-black dark:hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+        </div>
+        
+        <!-- Progress Bar Pengiriman Gratis -->
+        <div class="bg-gray-50 dark:bg-[#111] p-6 border-b border-gray-200 dark:border-[#222]">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-center mb-4 text-gray-600 dark:text-gray-400" id="shipping-msg">Tambah Rp 1.500.000 untuk Bebas Ongkir</p>
+            <div class="w-full h-2 bg-gray-200 dark:bg-[#333] rounded-full overflow-hidden">
+                <div id="shipping-bar" class="h-full bg-brand-yellow w-0 transition-all duration-700 ease-out relative"></div>
+            </div>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 bg-white dark:bg-[#0A0A0A]">
+            <!-- Data akan disuntikkan oleh JavaScript -->
+        </div>
+
+        <!-- Ringkasan Harga & Checkout -->
+        <div class="p-6 lg:p-8 border-t border-gray-200 dark:border-[#222] bg-gray-50 dark:bg-[#111]">
+            <div class="flex justify-between font-bold text-sm text-gray-500 mb-3 uppercase tracking-widest">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="text-black dark:text-white">Rp 0</span>
+            </div>
+            <div class="flex justify-between font-bold text-sm text-gray-500 mb-6 uppercase tracking-widest">
+                <span>Pajak (11%)</span>
+                <span id="cart-tax" class="text-black dark:text-white">Rp 0</span>
+            </div>
+            <div class="flex justify-between font-heading text-3xl mb-8 uppercase border-t-2 border-gray-200 dark:border-[#333] pt-6 text-black dark:text-white">
+                <span>Total</span>
+                <span id="cart-total" class="text-black dark:text-brand-yellow">Rp 0</span>
+            </div>
+            
+            <button onclick="window.checkoutCart()" class="btn-brutal w-full !text-xl !py-5 flex items-center justify-center gap-4 group !shadow-[4px_4px_0_#FAFF00] dark:!shadow-[4px_4px_0_#FFF]">
+                PROSES PEMBAYARAN <i data-lucide="arrow-right" class="w-6 h-6 group-hover:translate-x-2 transition-transform"></i>
+            </button>
+            <p class="text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-6 flex items-center justify-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Checkout Terenkripsi 256-bit</p>
+        </div>
+    </div>
+    
+    <!-- Overlay Gelap di Belakang Keranjang -->
+    <div id="cart-overlay" onclick="window.toggleCart()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[75] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- ======================================================================
+         [OVERLAY] PENCARIAN LAYAR PENUH
+         ====================================================================== -->
+    <div id="search-overlay" class="fixed inset-0 bg-white/98 dark:bg-[#0A0A0A]/98 backdrop-blur-xl z-[60] flex flex-col p-6 opacity-0 pointer-events-none transition-opacity duration-400 ease-out border-t-8 border-brand-yellow">
+        <div class="max-w-5xl mx-auto w-full pt-16 md:pt-32 relative">
+            <button onclick="window.toggleSearch()" class="absolute top-0 right-0 p-3 bg-gray-100 dark:bg-[#222] rounded-full text-gray-500 hover:text-black dark:hover:text-white hover:bg-brand-yellow dark:hover:bg-brand-yellow transition-colors"><i data-lucide="x" class="w-8 h-8"></i></button>
+            
+            <p class="font-heading text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-6 text-sm">Masukan Kueri Pencarian</p>
+            
+            <div class="relative flex items-center border-b-4 border-gray-300 dark:border-[#333] focus-within:border-black dark:focus-within:border-brand-yellow transition-colors pb-4">
+                <input type="text" id="global-search" placeholder="Cari hoodie, kaos, dll..." class="w-full bg-transparent text-4xl md:text-6xl font-heading uppercase outline-none py-4 placeholder-gray-300 dark:placeholder-gray-700 text-black dark:text-white" onkeypress="if(event.key === 'Enter') window.executeSearch(this.value)">
+                <button onclick="window.executeSearch(document.getElementById('global-search').value)" class="absolute right-4 text-gray-400 hover:text-brand-yellow transition-colors"><i data-lucide="search" class="w-10 h-10 md:w-12 md:h-12"></i></button>
+            </div>
+            
+            <div class="mt-10 flex flex-wrap gap-3 font-bold text-xs uppercase tracking-widest text-gray-500 items-center">
+                <span>Populer:</span>
+                <button class="bg-gray-100 dark:bg-[#111] border border-gray-200 dark:border-[#333] px-5 py-2.5 rounded-full hover:bg-black hover:text-brand-yellow dark:hover:bg-brand-yellow dark:hover:text-black transition-colors text-black dark:text-white" onclick="window.executeSearch('Hoodie')">Hoodies</button>
+                <button class="bg-gray-100 dark:bg-[#111] border border-gray-200 dark:border-[#333] px-5 py-2.5 rounded-full hover:bg-black hover:text-brand-yellow dark:hover:bg-brand-yellow dark:hover:text-black transition-colors text-black dark:text-white" onclick="window.executeSearch('Pant')">Celana Cargo</button>
+                <button class="bg-gray-100 dark:bg-[#111] border border-gray-200 dark:border-[#333] px-5 py-2.5 rounded-full hover:bg-black hover:text-brand-yellow dark:hover:bg-brand-yellow dark:hover:text-black transition-colors text-black dark:text-white" onclick="window.executeSearch('Vest')">Utility Vest</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         AREA KONTEN UTAMA (Sistem Halaman Dinamis)
+         ====================================================================== -->
+    <main class="main-content min-h-screen w-full transition-none">
+
+        <!-- ==================================================================
+             [HALAMAN 1] BERANDA (HOME)
+             ================================================================== -->
+        <section id="home" class="page-section active">
+            
+            <!-- Hero Section Besar -->
+            <div class="relative w-full h-[90vh] flex flex-col justify-center items-center overflow-hidden bg-[#F8F8F8] dark:bg-[#050505] border-b border-gray-200 dark:border-[#111]">
+                
+                <!-- Elemen Background Halus -->
+                <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-brand-yellow rounded-full mix-blend-multiply dark:mix-blend-color opacity-10 filter blur-[100px] animate-pulse-slow"></div>
+                
+                <!-- Gambar Hero Utama -->
+                <div class="absolute inset-0 w-full h-full flex justify-center items-end pointer-events-none">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1600" class="w-full md:w-[70%] lg:w-[50%] h-full object-cover object-top opacity-90 dark:opacity-60 grayscale hover:grayscale-0 transition duration-1000 mix-blend-multiply dark:mix-blend-lighten" alt="Model Fashion Y2K">
+                </div>
+
+                <!-- Tipografi Utama -->
+                <div class="relative z-10 text-center w-full flex flex-col items-center mt-[-10vh] px-4 reveal-item">
+                    <div class="bg-white dark:bg-[#111] border border-gray-200 dark:border-[#333] text-black dark:text-brand-yellow font-bold px-5 py-2 rounded-full text-xs uppercase tracking-[0.3em] mb-6 md:mb-8 flex items-center gap-3 shadow-sm">
+                        <div class="w-2 h-2 bg-brand-yellow border border-black rounded-full animate-ping"></div>
+                        <span>Sistem Online / Vol . 026</span>
+                    </div>
+                    <h1 class="font-heading text-[18vw] md:text-[12rem] leading-[0.8] tracking-tighter text-black dark:text-white mix-blend-overlay dark:mix-blend-normal select-none">
+                        DEFINE<br>
+                        <span class="text-transparent text-outline relative -left-2 md:-left-8">YOUR BASE</span>
+                    </h1>
+                    
+                    <button onclick="window.switchPage('shop')" class="mt-12 md:mt-16 flex items-center gap-4 bg-black dark:bg-white text-white dark:text-black px-10 py-5 rounded-full shadow-xl hover:scale-105 transition-all group cursor-pointer">
+                        <span class="font-bold uppercase tracking-widest text-sm">Eksplorasi Katalog</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Ornamen Logo Berputar di Kanan Bawah -->
+                <div class="absolute bottom-8 right-8 md:bottom-12 md:right-12 z-20 cursor-pointer hover:scale-110 transition-transform hidden sm:block" onclick="window.switchPage('about')">
+                    <div class="relative w-28 h-28 md:w-36 md:h-36 flex justify-center items-center rounded-full bg-white dark:bg-black border border-gray-200 dark:border-[#333] shadow-lg">
+                        <svg viewBox="0 0 100 100" class="w-full h-full animate-spin-slow">
+                            <path id="heroCircle" d="M 50, 50 m -34, 0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" fill="none" />
+                            <text><textPath href="#heroCircle" class="text-[11.5px] font-bold tracking-[0.2em] fill-black dark:fill-white uppercase">SMITH • BUILT TO LAST • EST 2010 •</textPath></text>
+                        </svg>
+                        <div class="absolute inset-0 flex justify-center items-center text-brand-yellow">
+                            <i data-lucide="asterisk" class="w-8 h-8 text-black dark:text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Fitur (Bersih & Rapi) -->
+            <div class="w-full bg-white dark:bg-[#0A0A0A] border-b border-gray-100 dark:border-[#111] py-12">
+                <div class="max-w-[1600px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x border-gray-200 dark:border-[#222]">
+                    <div class="flex flex-col items-center justify-center p-2 reveal-item">
+                        <i data-lucide="box" class="w-6 h-6 mb-4 text-gray-400 dark:text-gray-600"></i>
+                        <h4 class="font-bold uppercase tracking-widest text-xs mb-2 text-black dark:text-white">Material Premium</h4>
+                        <p class="text-[10px] text-gray-500 max-w-[150px] leading-relaxed">Spesifikasi ketahanan tinggi untuk lanskap urban.</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 reveal-item" style="transition-delay: 100ms;">
+                        <i data-lucide="truck" class="w-6 h-6 mb-4 text-gray-400 dark:text-gray-600"></i>
+                        <h4 class="font-bold uppercase tracking-widest text-xs mb-2 text-black dark:text-white">Bebas Ongkir</h4>
+                        <p class="text-[10px] text-gray-500 max-w-[150px] leading-relaxed">Untuk akumulasi transaksi di atas Rp 1.500.000.</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 reveal-item" style="transition-delay: 200ms;">
+                        <i data-lucide="refresh-cw" class="w-6 h-6 mb-4 text-gray-400 dark:text-gray-600"></i>
+                        <h4 class="font-bold uppercase tracking-widest text-xs mb-2 text-black dark:text-white">Retur 30 Hari</h4>
+                        <p class="text-[10px] text-gray-500 max-w-[150px] leading-relaxed">Sistem penukaran ukuran otomatis tanpa repot.</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 reveal-item" style="transition-delay: 300ms;">
+                        <i data-lucide="shield-check" class="w-6 h-6 mb-4 text-gray-400 dark:text-gray-600"></i>
+                        <h4 class="font-bold uppercase tracking-widest text-xs mb-2 text-black dark:text-white">Transaksi Aman</h4>
+                        <p class="text-[10px] text-gray-500 max-w-[150px] leading-relaxed">Diinkripsi penuh dengan standar protokol 256-bit.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seksi Produk Tersorot (Featured Products / New Arrivals) -->
+            <div class="w-full py-24 md:py-32 px-6 md:px-12 bg-white dark:bg-[#050505] transition-colors relative">
+                <div class="max-w-[1600px] mx-auto relative z-10">
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8 reveal-item">
+                        <div>
+                            <h2 class="font-heading text-5xl md:text-7xl uppercase leading-none tracking-tight text-black dark:text-white">RILIS TERBARU</h2>
+                            <p class="text-gray-500 font-medium mt-4 max-w-md">Koleksi kapsul terbaru yang mengintegrasikan fungsi utilitas dengan siluet minimalis masa depan.</p>
+                        </div>
+                        
+                        <!-- Filter Pil Interaktif -->
+                        <div class="flex bg-gray-50 dark:bg-[#111] p-1.5 rounded-full border border-gray-200 dark:border-[#222] overflow-x-auto max-w-full shadow-sm">
+                            <button class="filter-pill active px-6 py-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold text-xs uppercase tracking-widest transition-all whitespace-nowrap" onclick="window.filterHomeGrid(this, 'All')">Semua_Unit</button>
+                            <button class="filter-pill px-6 py-2.5 rounded-full text-gray-500 hover:text-black dark:hover:text-white font-bold text-xs uppercase tracking-widest transition-all whitespace-nowrap bg-transparent" onclick="window.filterHomeGrid(this, 'Tops')">Atasan_Tops</button>
+                            <button class="filter-pill px-6 py-2.5 rounded-full text-gray-500 hover:text-black dark:hover:text-white font-bold text-xs uppercase tracking-widest transition-all whitespace-nowrap bg-transparent" onclick="window.filterHomeGrid(this, 'Outerwear')">Luaran_Outer</button>
+                            <button class="filter-pill px-6 py-2.5 rounded-full text-gray-500 hover:text-black dark:hover:text-white font-bold text-xs uppercase tracking-widest transition-all whitespace-nowrap bg-transparent hidden sm:block" onclick="window.filterHomeGrid(this, 'Bottoms')">Bawahan_Btm</button>
+                        </div>
+                    </div>
+
+                    <!-- Tempat Menyuntikkan Grid Produk Beranda -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8" id="home-clean-grid">
+                        <!-- JS Injected Products Here -->
+                    </div>
+                    
+                    <div class="mt-20 text-center reveal-item">
+                        <button onclick="window.switchPage('shop')" class="font-bold text-sm uppercase tracking-widest border-b-2 border-black dark:border-white hover:text-brand-yellow hover:border-brand-yellow transition-colors pb-1">
+                            Lihat Seluruh Katalog Indeks
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pemisah Marquee Dinamis -->
+            <div class="w-full bg-brand-yellow text-black py-4 overflow-hidden relative border-y border-black dark:border-transparent">
+                <div class="flex animate-marquee whitespace-nowrap font-heading text-3xl md:text-5xl uppercase tracking-widest items-center">
+                    <span class="mx-6">✦ STANDAR BARU</span><span class="mx-6">HOUSE OF SMITH</span><span class="mx-6">✦ PAKAIAN FUNGSIONAL</span><span class="mx-6">EST. 2010</span>
+                    <span class="mx-6">✦ STANDAR BARU</span><span class="mx-6">HOUSE OF SMITH</span><span class="mx-6">✦ PAKAIAN FUNGSIONAL</span><span class="mx-6">EST. 2010</span>
+                    <span class="mx-6">✦ STANDAR BARU</span><span class="mx-6">HOUSE OF SMITH</span><span class="mx-6">✦ PAKAIAN FUNGSIONAL</span><span class="mx-6">EST. 2010</span>
+                </div>
+            </div>
+
+            <!-- Seksi Lookbook & Editorial Campuran -->
+            <div class="w-full bg-[#F8F8F8] dark:bg-[#0A0A0A] text-black dark:text-white py-24 md:py-32 px-6 md:px-12 transition-colors">
+                <div class="max-w-[1600px] mx-auto reveal-item">
+                    <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+                        <div class="w-full lg:w-5/12">
+                            <span class="bg-black dark:bg-white text-white dark:text-black font-bold px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest mb-8 inline-block shadow-sm">Koleksi Kurasi Modul 1</span>
+                            <h2 class="font-heading text-6xl md:text-[8rem] uppercase leading-[0.85] mb-8">
+                                URBAN <br><span class="text-transparent text-outline dark:text-outline text-balance">UTILITY</span>
+                            </h2>
+                            <p class="font-body text-gray-600 dark:text-gray-400 mb-10 text-base md:text-lg leading-relaxed font-medium">
+                                Dirancang khusus untuk menavigasi lanskap kota beton yang tak terduga. Sebuah paduan harmonis antara estetika minimalis kontemporer dan fungsionalitas taktis tingkat tinggi. Pakaian yang tidak hanya sekadar dipakai, tetapi bekerja sekeras Anda.
+                            </p>
+                            <div class="flex gap-4 flex-wrap">
+                                <button onclick="window.switchPage('collection')" class="bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-brand-yellow dark:hover:bg-brand-yellow hover:text-black transition-colors shadow-md">Buka Lookbook</button>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-7/12">
+                            <!-- Komposisi Gambar Asimetris (Editorial Vibe) -->
+                            <div class="relative w-full h-[500px] md:h-[700px]">
+                                <!-- Gambar Latar/Kanan -->
+                                <div class="absolute top-0 right-0 w-[65%] h-[80%] bg-gray-200 dark:bg-[#111] rounded-3xl z-10 shadow-2xl overflow-hidden group border border-gray-300 dark:border-[#222]">
+                                    <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?q=80&w=800" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal grayscale group-hover:grayscale-0 transition duration-1000 group-hover:scale-105">
+                                    <div class="absolute top-6 right-6 bg-white/80 dark:bg-black/80 backdrop-blur text-black dark:text-white font-bold rounded-full text-[10px] px-3 py-1.5 uppercase tracking-widest shadow-sm">VISUAL_01</div>
+                                </div>
+                                <!-- Gambar Depan/Kiri -->
+                                <div class="absolute bottom-0 left-0 w-[55%] h-[65%] bg-white dark:bg-[#0A0A0A] border-4 border-white dark:border-[#111] rounded-3xl z-20 shadow-2xl overflow-hidden group">
+                                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition duration-700">
+                                    <div class="absolute bottom-6 left-6 bg-black text-brand-yellow rounded-full font-bold text-[10px] px-3 py-1.5 uppercase tracking-widest">CORE_SERIES</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tiket VIP / Subscription Section -->
+            <div class="w-full bg-white dark:bg-[#0A0A0A] text-black dark:text-white py-24 md:py-32 px-6 md:px-12 border-t border-gray-100 dark:border-[#111]">
+                <div class="max-w-[1400px] mx-auto reveal-item">
+                    <div class="border border-gray-200 dark:border-[#222] rounded-[3rem] p-8 md:p-16 relative overflow-hidden bg-gray-50 dark:bg-[#111] shadow-xl">
+                        
+                        <div class="flex flex-col lg:flex-row gap-16 items-center relative z-10">
+                            <!-- Bagian Info & Tiket Kiri -->
+                            <div class="w-full lg:w-1/2">
+                                <p class="font-bold uppercase tracking-[0.2em] text-gray-500 mb-4 text-[10px] flex items-center gap-2"><i data-lucide="key" class="w-4 h-4"></i> Protokol Keanggotaan Khusus</p>
+                                <h2 class="font-heading text-5xl md:text-[5rem] uppercase mb-6 leading-none text-black dark:text-white">SMITH_OS<br><span class="text-brand-yellow drop-shadow-[1px_1px_0_#000] dark:drop-shadow-none">VIP PASS</span></h2>
+                                <p class="font-body text-gray-600 dark:text-gray-400 mb-10 text-base leading-relaxed font-medium">
+                                    Upgrade identitas Anda di dalam ekosistem kami. Dapatkan akses prioritas ke perilisan stok terbatas, pembebasan biaya pengiriman selamanya, dan undangan eksklusif.
+                                </p>
+                                
+                                <!-- Interaksi Tiket -->
+                                <div class="space-y-6">
+                                    <!-- Opsi Tiket 1 -->
+                                    <div class="ticket-wrapper group cursor-pointer bg-white dark:bg-[#0A0A0A] rounded-2xl shadow-sm border border-gray-200 dark:border-[#222]" onclick="window.purchaseTicket('Seasonal Pass 2026', 1500000)">
+                                        <div class="pl-2">
+                                            <div class="flex justify-between items-center mb-2">
+                                                <h3 class="font-heading text-3xl uppercase tracking-wide group-hover:text-brand-yellow transition">Musim 2026</h3>
+                                                <div class="w-10 h-10 border border-gray-200 dark:border-[#333] group-hover:bg-brand-yellow group-hover:border-brand-yellow rounded-full flex items-center justify-center transition-colors">
+                                                    <i data-lucide="plus" class="w-5 h-5 text-gray-400 group-hover:text-black transition-colors"></i>
+                                                </div>
+                                            </div>
+                                            <p class="text-[10px] text-gray-500 dark:text-gray-400 font-bold uppercase tracking-[0.2em] mb-6">Akses Database 12 Bulan Penuh</p>
+                                            <div class="border-t border-dashed border-gray-200 dark:border-[#333] pt-5 flex justify-between items-end">
+                                                <span class="font-heading text-2xl">Rp 1.500.000</span>
+                                                <span class="text-xs font-bold text-brand-yellow bg-black px-2 py-1 rounded">Beli Lisensi</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bagian Gambar Kanan -->
+                            <div class="w-full lg:w-1/2">
+                                <div class="relative w-full aspect-square border border-gray-200 dark:border-[#222] p-4 bg-white dark:bg-[#0A0A0A] rounded-3xl shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1529139574466-a302d2d3f524?q=80&w=800" class="w-full h-full object-cover filter contrast-125 grayscale rounded-2xl">
+                                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                        <div class="w-32 h-32 border-2 border-brand-yellow rounded-full flex items-center justify-center animate-pulse bg-black/40 backdrop-blur-md">
+                                            <span class="font-heading text-brand-yellow text-3xl tracking-widest">VIP</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 2] KATALOG BELANJA (SHOP)
+             ================================================================== -->
+        <section id="shop" class="page-section bg-white dark:bg-[#0A0A0A] text-black dark:text-white transition-colors pb-32">
+            
+            <!-- Header Katalog -->
+            <div class="w-full bg-[#F8F8F8] dark:bg-[#0A0A0A] py-16 md:py-24 px-6 md:px-12 border-b border-gray-200 dark:border-[#111]">
+                <div class="max-w-[1600px] mx-auto reveal-item">
+                    <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-6">
+                        <span class="cursor-pointer hover:text-black dark:hover:text-white transition-colors" onclick="window.switchPage('home')">Beranda</span>
+                        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        <span class="text-black dark:text-brand-yellow bg-gray-200 dark:bg-[#222] px-2 py-0.5 rounded">Katalog Modul</span>
+                    </div>
+                    <h1 class="font-heading text-6xl md:text-[8rem] uppercase leading-none tracking-tighter">Katalog<br><span class="text-transparent text-outline dark:text-outline">Indeks</span></h1>
+                    <p class="mt-8 max-w-2xl text-gray-600 dark:text-gray-400 font-medium text-base leading-relaxed">
+                        Pusat data untuk seluruh inventaris pakaian fungsional. Jelajahi unit, saring berdasarkan kelas modul, dan tingkatkan lapisan perlindungan urban Anda.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Konten Utama Katalog -->
+            <div class="w-full max-w-[1600px] mx-auto px-6 md:px-12 py-12">
+                
+                <!-- Bilah Filter & Pengurutan (Sorting) -->
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-12 border-b border-gray-200 dark:border-[#1F1F1F] pb-8 reveal-item">
+                    
+                    <!-- Area Filter Kategori Horizontal -->
+                    <div class="w-full lg:w-3/4">
+                        <p class="font-bold text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-3">Parameter Kategori:</p>
+                        <div class="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-hide">
+                            <button class="shop-filter-pill active px-6 py-2.5 rounded-full border border-black bg-black text-white dark:bg-white dark:text-black font-bold text-[11px] uppercase tracking-widest transition-all whitespace-nowrap shadow-sm" onclick="window.renderShopPage('All', this)">Semua Unit</button>
+                            <button class="shop-filter-pill px-6 py-2.5 rounded-full border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#111] text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white font-bold text-[11px] uppercase tracking-widest transition-all whitespace-nowrap hover:border-black dark:hover:border-white" onclick="window.renderShopPage('Tops', this)">Atasan (Tops)</button>
+                            <button class="shop-filter-pill px-6 py-2.5 rounded-full border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#111] text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white font-bold text-[11px] uppercase tracking-widest transition-all whitespace-nowrap hover:border-black dark:hover:border-white" onclick="window.renderShopPage('Bottoms', this)">Bawahan (Btm)</button>
+                            <button class="shop-filter-pill px-6 py-2.5 rounded-full border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#111] text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white font-bold text-[11px] uppercase tracking-widest transition-all whitespace-nowrap hover:border-black dark:hover:border-white" onclick="window.renderShopPage('Outerwear', this)">Luaran (Outer)</button>
+                            <button class="shop-filter-pill px-6 py-2.5 rounded-full border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#111] text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white font-bold text-[11px] uppercase tracking-widest transition-all whitespace-nowrap hover:border-black dark:hover:border-white" onclick="window.renderShopPage('Accessories', this)">Aksesoris</button>
+                            <button class="shop-filter-pill px-6 py-2.5 rounded-full border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#111] text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white font-bold text-[11px] uppercase tracking-widest transition-all whitespace-nowrap hover:border-black dark:hover:border-white" onclick="window.renderShopPage('Footwear', this)">Alas Kaki</button>
+                        </div>
+                    </div>
+
+                    <!-- Area Pengurutan Harga/Nama -->
+                    <div class="w-full lg:w-1/4 shrink-0">
+                        <p class="font-bold text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-3 lg:text-right">Manipulasi Urutan:</p>
+                        <div class="relative w-full">
+                            <select id="sort-select" onchange="window.sortProducts(this.value)" class="w-full appearance-none border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#111] text-black dark:text-white px-4 py-3 rounded-xl font-bold text-[11px] uppercase tracking-widest cursor-pointer outline-none focus:border-black dark:focus:border-brand-yellow transition-colors">
+                                <option value="new">Visualisasi: Entri Terbaru</option>
+                                <option value="price_asc">Nilai: Terendah ke Tertinggi</option>
+                                <option value="price_desc">Nilai: Tertinggi ke Terendah</option>
+                                <option value="name_asc">Alfabetis: A hingga Z</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="absolute right-4 top-1/2 transform -translate-y-1/2 w-4 h-4 pointer-events-none text-gray-500"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indikator Jumlah Hasil Pencarian -->
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <div class="font-bold text-[10px] text-gray-500 uppercase tracking-[0.2em]" id="shop-result-count">
+                        Mengekstrak Data: 0 Unit Ditemukan
+                    </div>
+                </div>
+
+                <!-- Grid Penampung Produk Dinamis -->
+                <div id="full-shop-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 reveal-item">
+                    <!-- Unit akan dirender oleh JavaScript melalui createCleanGridHTML() -->
+                </div>
+
+                <!-- Area Paginasi -->
+                <div class="mt-20 flex flex-col items-center justify-center reveal-item border-t border-gray-200 dark:border-[#111] pt-12">
+                    <div class="flex gap-2 font-heading text-xl">
+                        <button class="w-12 h-12 rounded-full border border-gray-200 dark:border-[#333] text-gray-400 cursor-not-allowed flex items-center justify-center bg-gray-50 dark:bg-black"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                        <button class="w-12 h-12 rounded-full border border-black dark:border-white bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shadow-md transform -translate-y-1">1</button>
+                        <button class="w-12 h-12 rounded-full border border-gray-200 dark:border-[#333] bg-white dark:bg-[#111] flex items-center justify-center hover:bg-gray-50 dark:hover:bg-[#222] transition-colors hover:border-black dark:hover:border-white">2</button>
+                        <button class="w-12 h-12 rounded-full border border-gray-200 dark:border-[#333] bg-white dark:bg-[#111] flex items-center justify-center hover:bg-gray-50 dark:hover:bg-[#222] transition-colors hover:border-black dark:hover:border-white">3</button>
+                        <span class="w-12 h-12 flex items-center justify-center text-gray-400 font-black">...</span>
+                        <button class="w-12 h-12 rounded-full border border-gray-200 dark:border-[#333] flex items-center justify-center hover:border-black dark:hover:border-white transition-colors hover:translate-x-1"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HAL উভয় 3] DETAIL PRODUK EKSTENSIF
+             ================================================================== -->
+        <section id="product-detail" class="page-section bg-white dark:bg-[#050505] text-black dark:text-white pb-32">
+            <div class="w-full max-w-[1400px] mx-auto px-6 py-8 md:py-16">
+                
+                <!-- Jejak Roti (Breadcrumb Navigation) -->
+                <div class="flex items-center flex-wrap gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-8 reveal-item bg-gray-50 dark:bg-[#111] px-4 py-2 rounded-full w-fit">
+                    <span class="cursor-pointer hover:text-black dark:hover:text-white transition" onclick="window.switchPage('home')">Beranda</span> 
+                    <i data-lucide="chevron-right" class="w-3 h-3 text-gray-300 dark:text-gray-700"></i>
+                    <span class="cursor-pointer hover:text-black dark:hover:text-white transition" onclick="window.switchPage('shop')">Katalog</span> 
+                    <i data-lucide="chevron-right" class="w-3 h-3 text-gray-300 dark:text-gray-700"></i>
+                    <span class="text-black dark:text-white font-black" id="detail-bread-name">Memuat...</span>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
+                    
+                    <!-- Bagian Kiri: Galeri Gambar Kompleks -->
+                    <div class="w-full lg:w-[50%] flex flex-col md:flex-row-reverse gap-4 reveal-item">
+                        <!-- Area Penampil Gambar Utama -->
+                        <div class="w-full md:w-4/5 bg-[#F5F5F5] dark:bg-[#111] rounded-3xl p-8 md:p-12 flex items-center justify-center border border-gray-100 dark:border-[#222] relative group overflow-hidden aspect-[3/4] md:aspect-auto md:h-[700px]">
+                            <!-- Tombol kembali overlay -->
+                            <button onclick="window.switchPage('shop')" class="absolute top-6 left-6 z-20 bg-white dark:bg-black border border-gray-200 dark:border-[#333] text-black dark:text-white p-3 hover:scale-110 transition-transform rounded-full shadow-sm"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+                            
+                            <!-- Objek Gambar Utama -->
+                            <img id="detail-img" src="" class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal transition-transform duration-700 group-hover:scale-[1.1]">
+                        </div>
+
+                        <!-- Thumbnails -->
+                        <div class="w-full md:w-1/5 flex md:flex-col gap-3 overflow-x-auto md:overflow-visible scrollbar-hide h-auto md:h-[700px]">
+                            <!-- Tumb 1 (Aktif) -->
+                            <div class="w-20 md:w-full aspect-[3/4] bg-[#F5F5F5] dark:bg-[#111] border-2 border-black dark:border-white rounded-xl p-2 cursor-pointer flex-shrink-0">
+                                <img id="detail-thumb-1" src="" class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal">
+                            </div>
+                            <!-- Tumb 2 -->
+                            <div class="w-20 md:w-full aspect-[3/4] bg-[#F5F5F5] dark:bg-[#111] border border-transparent hover:border-gray-300 dark:hover:border-[#333] rounded-xl p-2 cursor-pointer flex-shrink-0 opacity-60 hover:opacity-100 transition-all">
+                                <img id="detail-thumb-2" src="" class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal">
+                            </div>
+                            <!-- Tumb 3 -->
+                            <div class="w-20 md:w-full aspect-[3/4] bg-[#F5F5F5] dark:bg-[#111] border border-transparent hover:border-gray-300 dark:hover:border-[#333] rounded-xl p-2 cursor-pointer flex-shrink-0 opacity-60 hover:opacity-100 transition-all">
+                                <img id="detail-thumb-3" src="" class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bagian Kanan: Panel Informasi & Kontrol Transaksi -->
+                    <div class="w-full lg:w-[50%] flex flex-col justify-start pt-2 reveal-item">
+                        
+                        <!-- Metadata Atas -->
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p id="detail-cat" class="text-gray-500 font-bold uppercase text-[10px] tracking-[0.2em] mb-2">KATEGORI</p>
+                                <p class="text-[9px] font-mono text-gray-400 uppercase tracking-widest bg-gray-50 dark:bg-[#111] px-2 py-1 rounded inline-block">ID: <span id="detail-unit-id" class="text-black dark:text-white font-bold">...</span></p>
+                            </div>
+                            <!-- Sistem Rating -->
+                            <div class="flex flex-col items-end">
+                                <div class="flex gap-1 text-brand-yellow">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current opacity-30 text-gray-300"></i>
+                                </div>
+                                <span class="text-[10px] text-gray-500 font-bold mt-1 uppercase underline cursor-pointer hover:text-black dark:hover:text-white transition-colors">42 Ulasan</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Judul Utama -->
+                        <h1 id="detail-title" class="font-heading text-5xl md:text-7xl leading-[1] mb-4 uppercase tracking-tight text-balance">Memuat Nama...</h1>
+                        
+                        <!-- Harga -->
+                        <div class="flex items-center gap-4 mb-8">
+                            <p id="detail-price" class="font-bold text-3xl md:text-4xl text-black dark:text-white">Rp 0</p>
+                            <span class="text-[9px] font-bold text-green-600 dark:text-green-400 uppercase tracking-widest border border-green-600 px-2 py-1 rounded-full bg-green-50 dark:bg-green-900/20">Tersedia</span>
+                        </div>
+                        
+                        <!-- Deskripsi Dinamis -->
+                        <div class="text-sm leading-relaxed mb-8 text-gray-600 dark:text-gray-400 font-medium">
+                            <p id="detail-desc" class="mb-4">Mengunduh deksripsi fungsionalitas unit dari server utama...</p>
+                            <ul class="space-y-2 text-xs font-bold text-black dark:text-white mt-4" id="detail-care">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-brand-yellow"></i> Material Kelas Berat (Heavyweight)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-brand-yellow"></i> Potongan Santai (Relaxed Fit)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-brand-yellow"></i> Tahan Pudar & Susut</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Panel Konfigurasi -->
+                        <div class="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#222] p-6 rounded-2xl mb-8">
+                            <!-- Seleksi Warna -->
+                            <div class="mb-6">
+                                <label class="block text-[10px] font-bold uppercase text-gray-500 mb-3 tracking-widest">Warna</label>
+                                <div class="flex gap-3">
+                                    <button class="w-8 h-8 rounded-full bg-black ring-2 ring-offset-2 ring-black dark:ring-offset-[#111] dark:ring-white transition"></button>
+                                    <button class="w-8 h-8 rounded-full bg-gray-300 hover:ring-2 hover:ring-offset-2 hover:ring-gray-400 transition"></button>
+                                    <button class="w-8 h-8 rounded-full bg-[#4A5D23] hover:ring-2 hover:ring-offset-2 hover:ring-[#4A5D23] transition"></button>
+                                </div>
+                            </div>
+                            
+                            <!-- Seleksi Ukuran Fisik -->
+                            <div>
+                                <div class="flex justify-between mb-3 items-end">
+                                    <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest">Ukuran</label>
+                                    <button class="text-[10px] font-bold text-black dark:text-white hover:text-brand-yellow underline transition">Panduan Ukuran</button>
+                                </div>
+                                <div class="flex flex-wrap gap-2" id="size-options">
+                                    <button class="w-12 h-12 rounded-xl border border-gray-300 dark:border-[#333] font-bold hover:border-black dark:hover:border-white transition" onclick="window.selectOption(this)">S</button>
+                                    <button class="w-12 h-12 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-black dark:border-white font-bold transition shadow-md" onclick="window.selectOption(this)">M</button>
+                                    <button class="w-12 h-12 rounded-xl border border-gray-300 dark:border-[#333] font-bold hover:border-black dark:hover:border-white transition" onclick="window.selectOption(this)">L</button>
+                                    <!-- Ukuran yang habis (Disabled state) -->
+                                    <button class="w-12 h-12 rounded-xl border border-gray-200 dark:border-[#222] font-bold text-gray-300 dark:text-gray-700 cursor-not-allowed relative overflow-hidden" disabled>
+                                        XL
+                                        <div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_45%,#E5E5E5_45%,#E5E5E5_55%,transparent_55%)] dark:bg-[linear-gradient(45deg,transparent_45%,#333_45%,#333_55%,transparent_55%)]"></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eksekusi Transaksi -->
+                        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                            <div class="flex items-center border border-gray-300 dark:border-[#333] h-[60px] rounded-2xl w-full sm:w-32 bg-white dark:bg-[#0A0A0A] shrink-0">
+                                <button onclick="window.updateDetailQty(-1)" class="w-10 h-full hover:bg-gray-100 dark:hover:bg-[#111] rounded-l-2xl flex items-center justify-center transition font-bold text-xl">-</button>
+                                <span id="detail-qty" class="flex-1 text-center h-full flex items-center justify-center font-bold text-sm border-x border-gray-200 dark:border-[#333]">1</span>
+                                <button onclick="window.updateDetailQty(1)" class="w-10 h-full hover:bg-gray-100 dark:hover:bg-[#111] rounded-r-2xl flex items-center justify-center transition font-bold text-xl">+</button>
+                            </div>
+                            
+                            <button id="add-to-cart-btn" class="flex-1 w-full bg-black text-white dark:bg-white dark:text-black rounded-2xl h-[60px] font-bold uppercase tracking-widest text-sm hover:opacity-80 transition-opacity shadow-lg flex justify-center items-center gap-2">
+                                TAMBAH KE TAS <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Accordions (Details) -->
+                        <div class="mt-12 border-t border-gray-200 dark:border-[#222]">
+                            <details class="group py-5 border-b border-gray-200 dark:border-[#222]">
+                                <summary class="flex justify-between items-center font-bold text-sm uppercase cursor-pointer list-none hover:text-gray-600 transition-colors">
+                                    Spesifikasi Konstruksi
+                                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+                                </summary>
+                                <div class="text-sm text-gray-600 dark:text-gray-400 mt-4 leading-relaxed font-medium">
+                                    <p class="mb-3">Dibuat dengan mempertimbangkan keausan harian lingkungan urban. Konstruksi kelas menengah yang memungkinkan aerodinamika maksimal.</p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>100% Organic Cotton (320 GSM)</li>
+                                        <li>Water Repellent Coating (DWR) pada elemen tertentu</li>
+                                        <li>YKK Custom Zippers / Hardware</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details class="group py-5 border-b border-gray-200 dark:border-[#222]">
+                                <summary class="flex justify-between items-center font-bold text-sm uppercase cursor-pointer list-none hover:text-gray-600 transition-colors">
+                                    Pengiriman & Retur
+                                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+                                </summary>
+                                <div class="text-sm text-gray-600 dark:text-gray-400 mt-4 leading-relaxed font-medium">
+                                    Estimasi pengiriman standar adalah 3-5 hari kerja. Kami menerima pengembalian barang dalam kondisi asli maksimal 30 hari setelah penerimaan. Label pengembalian gratis disertakan di setiap paket untuk area domestik.
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related / Cross-sell Products Block -->
+                <div class="mt-32 reveal-item">
+                    <div class="flex justify-between items-end mb-10 border-b border-gray-200 dark:border-[#222] pb-4">
+                        <h3 class="font-heading text-4xl uppercase">Unit Kompatibel</h3>
+                        <button onclick="window.switchPage('shop')" class="font-bold text-[10px] uppercase tracking-widest hover:text-brand-yellow transition-colors pb-1 hidden md:block">Lihat Indeks >></button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" id="related-products-grid">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 4] KOLEKSI & LOOKBOOK VISUAL
+             ================================================================== -->
+        <section id="collection" class="page-section bg-[#F8F8F8] dark:bg-[#050505] text-black dark:text-white transition-colors">
+            <div class="w-full max-w-[1600px] mx-auto px-6 md:px-12 py-24 md:py-32">
+                
+                <!-- Lookbook Header -->
+                <div class="text-center mb-24 reveal-item flex flex-col items-center">
+                    <div class="w-16 h-16 bg-black text-brand-yellow rounded-full flex items-center justify-center mb-8 shadow-xl animate-pulse">
+                        <i data-lucide="aperture" class="w-8 h-8"></i>
+                    </div>
+                    <p class="font-bold text-gray-500 text-[10px] uppercase tracking-[0.4em] mb-4 border border-gray-300 dark:border-[#333] inline-block px-4 py-1 rounded">
+                        Basis Data Visual
+                    </p>
+                    <h1 class="font-heading text-7xl md:text-[12rem] uppercase leading-none text-black dark:text-white tracking-tighter">
+                        ARSIP<br>ESTETIKA
+                    </h1>
+                    <p class="mt-8 text-gray-500 font-bold uppercase tracking-widest text-sm max-w-xl text-balance">
+                        Manifestasi fisik dari filosofi digital kami. Kumpulan dokumentasi gaya hidup urban di bawah pengaruh struktur utilitas modern.
+                    </p>
+                </div>
+                
+                <!-- Layout Masonry Kompleks -->
+                <div class="masonry-grid reveal-item">
+                    <!-- Item 1 -->
+                    <div class="masonry-item group cursor-pointer shadow-sm border border-gray-200 dark:border-[#222] rounded-2xl" onclick="window.switchPage('shop')">
+                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=800" alt="Look 1">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-colors duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 backdrop-blur-sm">
+                            <span class="text-white font-heading text-4xl uppercase mb-2">Studi_01</span>
+                            <span class="text-white font-bold text-[10px] uppercase tracking-widest border-b border-white pb-1">Tinjau Modul</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="masonry-item bg-black dark:bg-[#111] text-white p-12 flex flex-col justify-center items-center text-center aspect-square shadow-sm rounded-2xl border border-gray-800 dark:border-[#222]">
+                        <i data-lucide="quote" class="w-12 h-12 text-brand-yellow mb-6 opacity-50"></i>
+                        <h2 class="font-elegant italic text-3xl md:text-4xl leading-tight text-white mb-8">
+                            "Beradaptasi dengan aspal, bernapas dengan algoritma."
+                        </h2>
+                        <div class="w-12 h-1 bg-brand-yellow mb-6"></div>
+                        <p class="text-gray-400 text-[10px] font-bold tracking-[0.3em] uppercase">Visi / 2026</p>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="masonry-item group cursor-pointer shadow-sm border border-gray-200 dark:border-[#222] rounded-2xl" onclick="window.switchPage('shop')">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800" alt="Look 2">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-brand-yellow/90 transition-colors duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 backdrop-blur-sm">
+                            <span class="text-black font-heading text-4xl uppercase mb-2">Studi_02</span>
+                            <span class="text-black font-bold text-[10px] uppercase tracking-widest border-b border-black pb-1">Tinjau Modul</span>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-white text-black text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded shadow-sm z-10">Koleksi Inti</div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="masonry-item group cursor-pointer shadow-sm border border-gray-200 dark:border-[#222] rounded-2xl" onclick="window.switchPage('shop')">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a302d2d3f524?q=80&w=800" alt="Look 3">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-colors duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 backdrop-blur-sm">
+                            <span class="text-white font-heading text-4xl uppercase mb-2">Studi_03</span>
+                            <span class="text-white font-bold text-[10px] uppercase tracking-widest border-b border-white pb-1">Tinjau Modul</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 5 -->
+                    <div class="masonry-item bg-gray-100 dark:bg-[#111] text-black dark:text-white p-12 flex flex-col justify-center items-center text-center aspect-square shadow-sm rounded-2xl border border-gray-200 dark:border-[#222] cursor-pointer hover:bg-brand-yellow hover:text-black dark:hover:bg-brand-yellow dark:hover:text-black transition-colors duration-500 group" onclick="window.switchPage('shop')">
+                        <i data-lucide="scan" class="w-8 h-8 mb-6 text-gray-400 group-hover:text-black transition-colors"></i>
+                        <h2 class="font-heading text-4xl md:text-5xl uppercase leading-[0.9] mb-8">Akses<br>Seluruh<br>Database</h2>
+                        <button class="w-14 h-14 rounded-full bg-black text-white flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors shadow-md">
+                            <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Item 6 -->
+                    <div class="masonry-item group cursor-pointer shadow-sm border border-gray-200 dark:border-[#222] rounded-2xl" onclick="window.switchPage('shop')">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800" alt="Look 4">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-colors duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 backdrop-blur-sm">
+                            <span class="text-white font-heading text-4xl uppercase mb-2">Studi_04</span>
+                            <span class="text-white font-bold text-[10px] uppercase tracking-widest border-b border-white pb-1">Tinjau Modul</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 5] TENTANG KAMI (ABOUT & MANIFESTO)
+             ================================================================== -->
+        <section id="about" class="page-section bg-white dark:bg-[#050505] text-black dark:text-white transition-colors">
+            
+            <!-- Hero Manifesto -->
+            <div class="w-full max-w-[1500px] mx-auto px-6 md:px-12 py-24 md:py-32">
+                <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center reveal-item mb-40">
+                    <div class="w-full lg:w-5/12">
+                        <div class="flex items-center gap-3 mb-8">
+                            <div class="w-12 h-1 bg-brand-yellow"></div>
+                            <p class="font-bold text-[10px] uppercase tracking-[0.3em] text-gray-500">Manifesto Sistem</p>
+                        </div>
+                        <h1 class="font-heading text-6xl md:text-[8rem] uppercase leading-[0.85] mb-8 text-black dark:text-white tracking-tighter">
+                            ASAL<br>MULA.
+                        </h1>
+                        <div class="space-y-6">
+                            <p class="font-body text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
+                                Didirikan pada tahun 2010 dari sebuah ruang bawah tanah di Bandung, <strong class="text-black dark:text-white font-bold bg-gray-100 dark:bg-[#111] px-1 rounded">House of Smith</strong> berawal dari kebangkitan komunitas kreatif lokal yang menolak tunduk pada standarisasi pakaian kasual massal.
+                            </p>
+                            <p class="font-body text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
+                                Menyambut era 2026, kami telah meng-upgrade *core engine* kami. Kami mengambil DNA *streetwear* mentah kami dan menjahitnya bersama teknologi tekstil fungsional (Techwear) serta estetika arsitektur Brutalisme dan Minimalisme. 
+                            </p>
+                            <p class="font-body text-lg md:text-xl text-black dark:text-white leading-relaxed font-bold border-l-4 border-black dark:border-brand-yellow pl-6 mt-8">
+                                "Kami tidak sekadar membuat pakaian. Kami mendesain Sistem Operasi untuk tubuh Anda dalam menavigasi hutan beton masa depan."
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 relative">
+                        <div class="absolute inset-0 bg-gray-100 dark:bg-[#111] rounded-3xl transform translate-x-6 translate-y-6 z-0 border border-gray-200 dark:border-[#222]"></div>
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=800" class="relative w-full h-[500px] md:h-[650px] object-cover rounded-3xl border-2 border-gray-200 dark:border-[#333] shadow-lg grayscale hover:grayscale-0 transition duration-1000 z-20">
+                        
+                        <div class="absolute bottom-8 left-[-10px] z-30 bg-white dark:bg-black text-black dark:text-white p-6 border border-gray-200 dark:border-[#333] shadow-xl rounded-2xl">
+                            <p class="font-heading text-3xl uppercase mb-1">Markas Utama</p>
+                            <p class="font-bold text-[9px] uppercase tracking-[0.2em] font-mono text-gray-500">Koordinat: -6.9147° S, 107.6098° E</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full border-y border-gray-200 dark:border-[#222] py-16 reveal-item text-center">
+                    <p class="text-gray-500 font-bold uppercase tracking-[0.3em] text-[10px] mb-8">Metrik Kinerja Jaringan</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-gray-200 dark:divide-[#222]">
+                        <div class="pt-6 md:pt-0">
+                            <h3 class="font-heading text-5xl md:text-6xl text-black dark:text-white mb-2">2010</h3>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Tahun Pendirian</p>
+                        </div>
+                        <div class="pt-6 md:pt-0">
+                            <h3 class="font-heading text-5xl md:text-6xl text-black dark:text-white mb-2">15<span class="text-brand-yellow">.</span></h3>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Toko Fisik / Node</p>
+                        </div>
+                        <div class="pt-6 md:pt-0">
+                            <h3 class="font-heading text-5xl md:text-6xl text-black dark:text-white mb-2">1M<span class="text-brand-yellow">+</span></h3>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Unit Tereksekusi</p>
+                        </div>
+                        <div class="pt-6 md:pt-0">
+                            <h3 class="font-heading text-5xl md:text-6xl text-black dark:text-white mb-2">01</h3>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Visi Tunggal</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-32 reveal-item">
+                    <h2 class="font-heading text-5xl md:text-6xl uppercase mb-16 text-center tracking-tight">Arsitektur Keyakinan</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#222] p-10 rounded-2xl hover:-translate-y-2 transition-transform duration-500">
+                            <h3 class="font-heading text-3xl uppercase mb-4 text-black dark:text-white border-b-2 border-brand-yellow w-fit pb-2">01. Utilitas Absolut</h3>
+                            <p class="font-medium text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Pakaian harus memiliki fungsi yang melampaui estetika dasar. Kami mengintegrasikan solusi penyimpanan teknis dan desain rekayasa ergonomis.</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#222] p-10 rounded-2xl hover:-translate-y-2 transition-transform duration-500 delay-100">
+                            <h3 class="font-heading text-3xl uppercase mb-4 text-black dark:text-white border-b-2 border-brand-yellow w-fit pb-2">02. Anti-Usang</h3>
+                            <p class="font-medium text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Penolakan mutlak terhadap siklus fast-fashion. Kami membangun struktur tekstil yang menua dengan anggun dari material kelas berat yang bertahan lama.</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#222] p-10 rounded-2xl hover:-translate-y-2 transition-transform duration-500 delay-200">
+                            <h3 class="font-heading text-3xl uppercase mb-4 text-black dark:text-white border-b-2 border-brand-yellow w-fit pb-2">03. Anomali Desain</h3>
+                            <p class="font-medium text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Merangkul ketidaksempurnaan. Menemukan keindahan dalam proporsi yang tidak konvensional dan tipografi brutal yang menentang tren komersial.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 6] JURNAL (BLOG & ARTIKEL)
+             ================================================================== -->
+        <section id="journal" class="page-section bg-white dark:bg-[#0A0A0A] text-black dark:text-white transition-colors">
+             <div class="w-full max-w-[1600px] mx-auto px-6 md:px-12 py-24 md:py-32">
+                
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20 border-b border-gray-200 dark:border-[#222] pb-8 reveal-item">
+                    <div>
+                        <p class="font-bold text-[10px] uppercase tracking-[0.4em] text-gray-500 mb-2">Transmisi Pemikiran</p>
+                        <h1 class="text-6xl md:text-[8rem] font-heading uppercase leading-[0.85] tracking-tighter">JURNAL<br>LOG.</h1>
+                    </div>
+                    <div class="flex flex-wrap gap-3 font-bold text-[10px] uppercase tracking-widest mt-8 md:mt-0">
+                        <button class="bg-black text-white dark:bg-white dark:text-black px-5 py-2.5 rounded-full shadow-sm">Semua Entri</button>
+                        <button class="bg-gray-50 dark:bg-[#111] text-gray-500 hover:text-black dark:hover:text-white px-5 py-2.5 rounded-full border border-gray-200 dark:border-[#333] transition-colors">Editorial</button>
+                        <button class="bg-gray-50 dark:bg-[#111] text-gray-500 hover:text-black dark:hover:text-white px-5 py-2.5 rounded-full border border-gray-200 dark:border-[#333] transition-colors">Panduan</button>
+                    </div>
+                </div>
+                
+                <!-- Featured Article -->
+                <div class="w-full border border-gray-200 dark:border-[#222] bg-white dark:bg-[#111] rounded-3xl overflow-hidden flex flex-col lg:flex-row mb-20 shadow-lg group cursor-pointer reveal-item" onclick="alert('Mengakses berkas log...')">
+                    <div class="w-full lg:w-1/2 xl:w-3/5 h-[400px] lg:h-[600px] overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1523396870176-2e4d77291a13?q=80&w=1200" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 scale-105 group-hover:scale-100">
+                    </div>
+                    <div class="w-full lg:w-1/2 xl:w-2/5 p-10 lg:p-16 flex flex-col justify-center bg-white dark:bg-[#111]">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="bg-brand-yellow text-black px-3 py-1 text-[9px] font-black uppercase tracking-widest rounded">Berkas_Utama</span>
+                            <span class="text-gray-400 text-[10px] font-bold uppercase tracking-[0.1em] flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 11 Mar 2026</span>
+                        </div>
+                        <h2 class="text-5xl lg:text-6xl font-heading uppercase mb-6 leading-[0.9] group-hover:text-brand-yellow transition-colors tracking-tight">Sintesis <br>Pakaian <br>Utilitas</h2>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-10 font-medium text-sm border-l-2 border-brand-yellow pl-4">
+                            Eksplorasi mendalam mengenai pergeseran paradigma mode. Bagaimana pakaian fungsional dengan banyak kantong dan material anti-air telah berevolusi dari sekadar seragam pekerja menjadi standar baru masyarakat urban.
+                        </p>
+                        <button class="font-bold text-xs uppercase tracking-widest border-b-2 border-black dark:border-white pb-1 w-fit group-hover:border-brand-yellow transition-colors flex items-center gap-2">
+                            Baca Artikel <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 mb-10 reveal-item">
+                    <h3 class="font-heading text-3xl uppercase tracking-tight text-gray-400 dark:text-gray-600">Arsip Lanjutan</h3>
+                </div>
+
+                <div id="journal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-item">
+                    <!-- Artikel disuntik JS -->
+                </div>
+                
+                <div class="mt-20 flex justify-center reveal-item">
+                    <button class="bg-gray-100 dark:bg-[#111] border border-gray-200 dark:border-[#333] font-bold text-[10px] uppercase tracking-[0.2em] text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-brand-yellow py-4 px-8 rounded-full transition-colors flex items-center gap-2">
+                        <i data-lucide="refresh-cw" class="w-3 h-3"></i> Muat Berkas Usang
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 7] FAQ & BANTUAN SISTEM 
+             ================================================================== -->
+        <section id="faq" class="page-section bg-gray-50 dark:bg-gray-950 text-black dark:text-white transition-colors">
+            <div class="w-full max-w-[1200px] mx-auto px-6 md:px-12 py-24 md:py-32">
+                
+                <div class="text-center mb-20 reveal-item">
+                    <div class="w-20 h-20 bg-gray-100 dark:bg-[#111] rounded-full flex items-center justify-center mx-auto mb-6 border border-gray-200 dark:border-[#222]">
+                        <i data-lucide="help-circle" class="w-10 h-10 text-gray-400"></i>
+                    </div>
+                    <h1 class="font-heading text-6xl md:text-[8rem] uppercase leading-none mb-6 tracking-tighter">Pusat<br>Bantuan</h1>
+                    <p class="font-body text-gray-600 dark:text-gray-400 font-medium text-base max-w-2xl mx-auto leading-relaxed">
+                        Akses modul informasi mandiri untuk memecahkan masalah terkait sistem pemesanan, pemeliharaan produk, atau masalah logistik pada platform House of Smith.
+                    </p>
+                </div>
+                
+                <div class="bg-[#F8F8F8] dark:bg-[#111] border border-gray-200 dark:border-[#222] rounded-3xl reveal-item mb-12 overflow-hidden shadow-sm">
+                    <!-- Group 1 -->
+                    <div class="p-8 border-b border-gray-200 dark:border-[#222] bg-white dark:bg-[#1A1A1A] flex items-center gap-4">
+                        <i data-lucide="credit-card" class="w-6 h-6 text-brand-yellow"></i>
+                        <h2 class="font-heading text-3xl uppercase tracking-wide">Modul 01: Transaksi</h2>
+                    </div>
+                    <div class="divide-y divide-gray-200 dark:divide-[#222] bg-[#F8F8F8] dark:bg-[#111]">
+                        <details class="group p-8">
+                            <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none hover:text-brand-yellow transition-colors">
+                                Berapa lama proses verifikasi transaksi memakan waktu?
+                                <span class="transition-transform duration-300 group-open:rotate-45 text-gray-400"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                            </summary>
+                            <div class="text-gray-600 dark:text-gray-400 mt-6 leading-relaxed font-medium text-sm pl-4 border-l-2 border-brand-yellow">
+                                Sistem kami menggunakan gerbang pembayaran otomatis. Secara umum, verifikasi kartu kredit atau transfer perbankan digital diproses dalam waktu kurang dari 60 detik. Jika terjadi penundaan, harap cek folder spam email Anda.
+                            </div>
+                        </details>
+                        <details class="group p-8">
+                            <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none hover:text-brand-yellow transition-colors">
+                                Apakah sistem menerima metode pembayaran kripto?
+                                <span class="transition-transform duration-300 group-open:rotate-45 text-gray-400"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                            </summary>
+                            <div class="text-gray-600 dark:text-gray-400 mt-6 leading-relaxed font-medium text-sm pl-4 border-l-2 border-brand-yellow">
+                                Untuk saat ini di siklus 2026, kami hanya menerima transfer Fiat (Rupiah/IDR) melalui Kartu Kredit, Virtual Account, dan e-Wallet domistik terpilih. Integrasi *blockchain* sedang dalam tahap *alpha testing*.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="bg-[#F8F8F8] dark:bg-[#111] border border-gray-200 dark:border-[#222] rounded-3xl reveal-item overflow-hidden shadow-sm">
+                    <!-- Group 2 -->
+                    <div class="p-8 border-b border-gray-200 dark:border-[#222] bg-white dark:bg-[#1A1A1A] flex items-center gap-4">
+                        <i data-lucide="box" class="w-6 h-6 text-brand-yellow"></i>
+                        <h2 class="font-heading text-3xl uppercase tracking-wide">Modul 02: Logistik Fisik</h2>
+                    </div>
+                    <div class="divide-y divide-gray-200 dark:divide-[#222] bg-[#F8F8F8] dark:bg-[#111]">
+                        <details class="group p-8">
+                            <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none hover:text-brand-yellow transition-colors">
+                                Kapan paket keras saya akan dieksekusi untuk dikirim?
+                                <span class="transition-transform duration-300 group-open:rotate-45 text-gray-400"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                            </summary>
+                            <div class="text-gray-600 dark:text-gray-400 mt-6 leading-relaxed font-medium text-sm pl-4 border-l-2 border-brand-yellow">
+                                Node gudang kami beroperasi dalam 24 jam setelah pembayaran diverifikasi. Untuk pesanan yang masuk sebelum jam 14:00 WIB, unit fisik akan diserahkan ke mitra logistik pada hari yang sama. Resi pelacakan akan dikirimkan ke email Anda.
+                            </div>
+                        </details>
+                        <details class="group p-8">
+                            <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none hover:text-brand-yellow transition-colors">
+                                Bagaimana protokol pengembalian (Return) jika ukuran tidak cocok?
+                                <span class="transition-transform duration-300 group-open:rotate-45 text-gray-400"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                            </summary>
+                            <div class="text-gray-600 dark:text-gray-400 mt-6 leading-relaxed font-medium text-sm pl-4 border-l-2 border-brand-yellow">
+                                Sistem mematuhi Protokol Perlindungan Konsumen 30 Hari. Kembalikan produk dalam keadaan utuh (*tag* belum dipotong, belum dicuci) ke pusat pengembalian kami. Label pengiriman gratis tersedia di dalam kemasan awal untuk area domestik.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                
+                <div class="mt-20 text-center reveal-item bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#333] p-10 rounded-3xl shadow-sm">
+                    <p class="font-bold text-gray-500 mb-4 uppercase tracking-widest text-[10px]">Jika kueri gagal diselesaikan secara mandiri</p>
+                    <h3 class="font-heading text-4xl uppercase mb-8">Inisialisasi Bantuan Manusia</h3>
+                    <button class="bg-black text-white dark:bg-white dark:text-black font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-full hover:opacity-80 transition-opacity">
+                        Buka Terminal Tiket Dukungan <i data-lucide="headphones" class="inline w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 8] AUTHENTIKASI & REGISTRASI (Sistem Login)
+             ================================================================== -->
+        <section id="auth" class="page-section bg-[#F8F8F8] dark:bg-[#050505] text-black dark:text-white transition-colors relative overflow-hidden">
+            
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] border border-gray-200 dark:border-gray-800 rounded-full animate-spin-slow pointer-events-none z-0"></div>
+
+            <div class="w-full min-h-screen flex items-center justify-center px-4 py-24 relative z-10 reveal-item">
+                <div class="w-full max-w-xl bg-white dark:bg-[#111] border border-gray-200 dark:border-[#222] p-10 md:p-14 rounded-3xl shadow-2xl relative">
+                    
+                    <div class="text-center mb-10">
+                        <i data-lucide="fingerprint" class="w-12 h-12 mx-auto mb-4 text-gray-400 dark:text-gray-500"></i>
+                        <h2 class="font-heading text-4xl uppercase tracking-tight">Otorisasi Sistem</h2>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-2">Protokol Keamanan C2</p>
+                    </div>
+
+                    <!-- Pemilihan Tab Navigasi Login/Register -->
+                    <div class="flex gap-2 mb-10 border-b border-gray-200 dark:border-[#333] pb-px">
+                        <button id="tab-login" onclick="window.toggleAuthTab('login')" class="flex-1 text-center font-bold text-xs uppercase tracking-widest pb-3 border-b-2 border-black dark:border-brand-yellow text-black dark:text-brand-yellow transition-all">Log_Masuk</button>
+                        <button id="tab-register" onclick="window.toggleAuthTab('register')" class="flex-1 text-center font-bold text-xs uppercase tracking-widest pb-3 border-b-2 border-transparent text-gray-500 hover:text-black dark:hover:text-white transition-colors">Buat_Akses</button>
+                    </div>
+                    
+                    <!-- Formulir Login -->
+                    <form id="login-form" class="space-y-5" onsubmit="window.handleAuth(event, 'login')">
+                        <div>
+                            <label class="block text-[10px] text-gray-500 mb-2 font-bold uppercase tracking-widest">Kredensial Email</label>
+                            <input type="email" id="login-email" class="auth-input rounded-xl !border !px-4 !py-4 text-sm" placeholder="sys.user@network.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-gray-500 mb-2 font-bold uppercase tracking-widest">Kode Keamanan</label>
+                            <input type="password" id="login-password" class="auth-input rounded-xl !border !px-4 !py-4 text-sm" placeholder="••••••••••••" required>
+                        </div>
+                        <button type="submit" class="w-full bg-black text-white dark:bg-brand-yellow dark:text-black font-bold uppercase tracking-widest text-xs py-5 rounded-xl hover:opacity-80 transition-opacity mt-4 flex justify-center items-center gap-2">
+                            Validasi Identitas <i data-lucide="unlock" class="w-4 h-4"></i>
+                        </button>
+                        <p class="text-center text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-6 cursor-pointer hover:text-black dark:hover:text-white underline transition">Atur Ulang Kunci Sandi?</p>
+                    </form>
+
+                    <!-- Formulir Register -->
+                    <form id="register-form" class="space-y-5 hidden" onsubmit="window.handleAuth(event, 'register')">
+                        <div class="bg-gray-50 dark:bg-[#1A1A1A] text-gray-600 dark:text-gray-400 p-4 text-[10px] font-medium rounded-xl border border-gray-200 dark:border-[#333] leading-relaxed">
+                            <i data-lucide="info" class="w-4 h-4 inline mr-1 text-brand-yellow"></i> 
+                            Gunakan format identitas <strong class="text-black dark:text-white font-bold">admin@houseofsmith.com</strong> untuk memicu *bypass* ke Dasbor Administrator.
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-gray-500 mb-2 font-bold uppercase tracking-widest">Identitas Publik</label>
+                            <input type="text" id="reg-name" class="auth-input rounded-xl !border !px-4 !py-3 text-sm" placeholder="Cth: User_77" required>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-gray-500 mb-2 font-bold uppercase tracking-widest">Kredensial Email</label>
+                            <input type="email" id="reg-email" class="auth-input rounded-xl !border !px-4 !py-3 text-sm" placeholder="sys.user@network.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-gray-500 mb-2 font-bold uppercase tracking-widest">Buat Kode Akses</label>
+                            <input type="password" id="reg-password" class="auth-input rounded-xl !border !px-4 !py-3 text-sm" placeholder="Min. 8 karakter alfanumerik" required>
+                        </div>
+                        <button type="submit" class="w-full bg-white dark:bg-black text-black dark:text-white border-2 border-black dark:border-[#333] font-bold uppercase tracking-widest text-xs py-5 rounded-xl hover:bg-gray-50 dark:hover:bg-[#1A1A1A] transition-colors mt-4 flex justify-center items-center gap-2">
+                            Daftarkan Node <i data-lucide="zap" class="w-4 h-4 text-brand-yellow"></i>
+                        </button>
+                    </form>
+                    
+                    <!-- Kotak Notifikasi Status Auth -->
+                    <div id="auth-status" class="mt-8 hidden p-4 font-bold border border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-[10px] uppercase tracking-widest text-center rounded-xl"></div>
+                    
+                    <!-- Tombol Logout -->
+                    <button id="btn-logout" onclick="window.handleLogout()" class="hidden w-full bg-red-50 dark:bg-red-900/20 text-red-600 font-bold uppercase tracking-widest text-xs py-4 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors mt-8 border border-red-200 dark:border-red-800">Putuskan Sambungan Permanen</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 9] ADMIN DASHBOARD (Manajemen Sistem Tertutup)
+             ================================================================== -->
+        <section id="admin" class="page-section bg-gray-100 dark:bg-[#050505] text-black dark:text-white transition-colors py-24 md:py-32">
+            <div class="w-full max-w-[1800px] mx-auto px-4 md:px-8 reveal-item">
+                
+                <!-- Admin Top Header (Pusat Komando) -->
+                <div class="bg-white dark:bg-[#111] border border-gray-200 dark:border-[#222] p-8 md:p-12 mb-10 rounded-3xl shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-8 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <p class="font-bold text-gray-500 tracking-[0.3em] uppercase text-[10px] mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Terminal Aman
+                        </p>
+                        <h1 class="font-heading text-5xl md:text-7xl uppercase leading-none tracking-tight">OS_ADMIN</h1>
+                    </div>
+                    <div class="text-left md:text-right relative z-10">
+                        <span class="bg-gray-100 dark:bg-black text-black dark:text-brand-yellow px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-gray-300 dark:border-[#333] rounded inline-block mb-3">Akses: Root Level</span>
+                        <p class="text-gray-500 text-[10px] font-mono uppercase tracking-widest">Media: DOM LocalStorage API</p>
+                    </div>
+                </div>
+
+                <!-- Admin Analytics -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="border border-gray-200 dark:border-[#222] p-8 bg-white dark:bg-[#111] rounded-2xl hover:shadow-md transition-shadow">
+                        <p class="text-gray-500 font-bold uppercase text-[10px] tracking-[0.2em] mb-4 flex items-center gap-2"><i data-lucide="database" class="w-4 h-4 text-gray-400"></i> Unit Katalog</p>
+                        <p class="font-heading text-6xl text-black dark:text-white" id="stat-products">0</p>
+                    </div>
+                    <div class="border border-gray-200 dark:border-[#222] p-8 bg-white dark:bg-[#111] rounded-2xl hover:shadow-md transition-shadow">
+                        <p class="text-gray-500 font-bold uppercase text-[10px] tracking-[0.2em] mb-4 flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-gray-400"></i> Kunjungan Aktual</p>
+                        <p class="font-heading text-6xl text-black dark:text-white">8.2K</p>
+                    </div>
+                    <div class="border border-gray-200 dark:border-[#222] p-8 bg-white dark:bg-[#111] rounded-2xl hover:shadow-md transition-shadow">
+                        <p class="text-gray-500 font-bold uppercase text-[10px] tracking-[0.2em] mb-4 flex items-center gap-2"><i data-lucide="shopping-cart" class="w-4 h-4 text-gray-400"></i> Eksekusi Transaksi</p>
+                        <p class="font-heading text-6xl text-black dark:text-white">412</p>
+                    </div>
+                    <div class="border border-gray-200 dark:border-[#222] p-8 bg-white dark:bg-[#111] rounded-2xl hover:shadow-md transition-shadow">
+                        <p class="text-gray-500 font-bold uppercase text-[10px] tracking-[0.2em] mb-4 flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-gray-400"></i> Stabilitas Node</p>
+                        <p class="font-heading text-6xl text-green-600 dark:text-green-500">99%</p>
+                    </div>
+                </div>
+                
+                <!-- Main Admin Workspace -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    
+                    <!-- Panel Form Injeksi Produk -->
+                    <div class="xl:col-span-1 border border-gray-200 dark:border-[#222] bg-white dark:bg-[#111] rounded-3xl overflow-hidden flex flex-col">
+                        <div class="p-8 border-b border-gray-200 dark:border-[#222] bg-gray-50 dark:bg-[#0A0A0A]">
+                            <h2 class="font-heading text-2xl uppercase tracking-wide flex items-center gap-3">
+                                <i data-lucide="file-plus-2" class="w-6 h-6 text-brand-yellow"></i> Injeksi Data
+                            </h2>
+                        </div>
+                        <div class="p-8 flex-1">
+                            <form onsubmit="window.addAdminProduct(event)" class="space-y-6">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-gray-500 dark:text-gray-400 mb-2 tracking-[0.2em]">ID / Deskriptif Unit</label>
+                                    <input type="text" id="add-name" class="auth-input !border !rounded-xl !px-4 !py-3 text-sm" placeholder="Contoh: Tactical Cargo V2" required>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-gray-500 dark:text-gray-400 mb-2 tracking-[0.2em]">Klasifikasi Modul</label>
+                                    <select id="add-cat" class="auth-input !border !rounded-xl !px-4 !py-3 text-sm cursor-pointer" required>
+                                        <option value="Tops">Atasan (Tops)</option>
+                                        <option value="Outerwear">Luaran (Outerwear)</option>
+                                        <option value="Bottoms">Bawahan (Bottoms)</option>
+                                        <option value="Accessories">Aksesoris (Accessories)</option>
+                                        <option value="Footwear">Alas Kaki (Footwear)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-gray-500 dark:text-gray-400 mb-2 tracking-[0.2em]">Nilai Tukar (Rp)</label>
+                                    <input type="number" id="add-price" class="auth-input !border !rounded-xl !px-4 !py-3 text-sm" placeholder="Contoh: 750000" required>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-gray-500 dark:text-gray-400 mb-2 tracking-[0.2em]">URL Visual Eksternal</label>
+                                    <input type="url" id="add-img" class="auth-input !border !rounded-xl !px-4 !py-3 text-xs" placeholder="https://images.unsplash.com/...">
+                                    <p class="text-[9px] font-medium text-gray-400 mt-2">Dikosongkan akan memuat aset *fallback*.</p>
+                                </div>
+                                <button type="submit" class="w-full bg-black text-white dark:bg-white dark:text-black font-bold uppercase tracking-widest text-xs py-4 rounded-xl hover:opacity-80 transition-opacity mt-4">Eksekusi <i data-lucide="hard-drive-download" class="inline w-4 h-4 ml-1"></i></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Panel Tabel Manajemen Inventaris -->
+                    <div class="xl:col-span-2 border border-gray-200 dark:border-[#222] bg-white dark:bg-[#111] rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                        <div class="p-6 md:p-8 border-b border-gray-200 dark:border-[#222] flex flex-col md:flex-row justify-between items-start md:items-center bg-gray-50 dark:bg-[#0A0A0A] gap-4">
+                            <h2 class="font-heading text-2xl uppercase tracking-wide flex items-center gap-3">
+                                <i data-lucide="server" class="w-6 h-6 text-gray-400"></i> Index Basis Data
+                            </h2>
+                            <button class="bg-white dark:bg-black text-red-600 font-bold text-[10px] uppercase tracking-widest px-4 py-2 border border-gray-200 dark:border-[#333] rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center gap-2" onclick="window.resetDatabase()">
+                                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Kembalikan Default
+                            </button>
+                        </div>
+                        
+                        <div class="overflow-x-auto h-[600px] overflow-y-auto p-2">
+                            <table class="w-full text-left border-collapse min-w-[700px]">
+                                <thead class="sticky top-0 bg-white dark:bg-[#111] text-gray-400 text-[10px] uppercase tracking-[0.2em] z-10 border-b border-gray-200 dark:border-[#222] shadow-sm">
+                                    <tr>
+                                        <th class="px-6 py-4 font-bold">Visual / Nama</th>
+                                        <th class="px-6 py-4 font-bold">Kategori</th>
+                                        <th class="px-6 py-4 font-bold">Harga IDR</th>
+                                        <th class="px-6 py-4 font-bold text-right">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-product-list" class="divide-y divide-gray-100 dark:divide-[#1F1F1F]">
+                                    <!-- Baris tabel akan disuntikkan secara dinamis -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             [HALAMAN 10] KEBIJAKAN PRIVASI & SYARAT KETENTUAN (Teks Panjang)
+             ================================================================== -->
+        <section id="policy" class="page-section bg-white dark:bg-[#050505] text-black dark:text-white transition-colors py-32">
+            <div class="w-full max-w-[1000px] mx-auto px-6 md:px-12 reveal-item prose-legal">
+                <div class="text-center mb-16 border-b border-gray-200 dark:border-[#222] pb-12">
+                    <p class="font-bold text-[10px] uppercase tracking-[0.4em] text-gray-500 mb-4">Dokumen Legal Operasional</p>
+                    <h1 class="font-heading text-5xl md:text-7xl uppercase tracking-tighter">Perjanjian <br>Sistem</h1>
+                    <p class="mt-6 text-sm text-gray-500 font-mono uppercase tracking-widest">Revisi Terakhir: Oktober 2026</p>
+                </div>
+
+                <h2>1. Kebijakan Privasi Basis Data</h2>
+                <p>House of Smith ("kami", "sistem", atau "perusahaan") menghormati privasi Anda sebagai pengguna terminal (Node) dalam jaringan kami. Kebijakan ini menjelaskan bagaimana data identifikasi, riwayat transmisi, dan interaksi Anda ditangani secara tertutup.</p>
+                
+                <h3>1.1 Koleksi Data Node</h3>
+                <p>Kami memanen data log minimal yang mutlak diperlukan untuk operasi eksekusi pesanan, termasuk:</p>
+                <ul>
+                    <li>Alamat enkripsi (Email) untuk otorisasi akses.</li>
+                    <li>Koordinat fisik (Alamat Pengiriman) untuk proses logistik.</li>
+                    <li>Token pembayaran tersandi (kami tidak menyimpan raw data kartu kredit pada database lokal).</li>
+                </ul>
+
+                <h3>1.2 Penggunaan Transmisi</h3>
+                <p>Data digunakan murni untuk memfasilitasi transfer unit dari gudang penyimpanan kami ke titik drop Anda. Data tidak dijual ke broker pihak ketiga mana pun di luar sistem ekosistem Smith_OS.</p>
+
+                <h2>2. Syarat dan Ketentuan Operasi</h2>
+                <p>Dengan menginisialisasi sesi pada platform ini, Anda terikat oleh kode etik operasional berikut:</p>
+
+                <h3>2.1 Lisensi dan Kekayaan Intelektual</h3>
+                <p>Seluruh aset visual, cetak biru arsitektur desain, log kueri, dan sistem tipografi yang tersaji dalam platform adalah hak milik eksklusif House of Smith. Ekstraksi dan reproduksi tidak sah tanpa otorisasi Root akan memicu tindakan sanksi fisik dan digital.</p>
+
+                <h3>2.2 Integritas Transaksi</h3>
+                <p>Setiap injeksi pesanan ke dalam "Storage Bag" harus diverifikasi melalui portal pembayaran resmi kami. Upaya eksploitasi pada struktur basis data atau manipulasi harga API lokal akan dicatat, dan akses IP Node Anda akan diblokir secara permanen.</p>
+
+                <h3>2.3 Kebijakan Ketersediaan Unit</h3>
+                <p>Karena kami memproduksi modul fisik dalam rotasi batas kuantitas yang ketat (Limited Capsule Drops), memiliki barang di dalam Storage Bag tidak menjamin kepemilikan mutlak hingga eksekusi pembayaran divalidasi oleh sistem kami.</p>
+
+                <div class="mt-20 pt-10 border-t border-gray-200 dark:border-[#222] text-center">
+                    <button onclick="window.switchPage('home')" class="bg-gray-100 dark:bg-[#111] text-black dark:text-white font-bold text-[10px] uppercase tracking-widest px-6 py-3 rounded-full hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">Menyetujui & Kembali</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         [FOOTER] NAVIGASI BAWAH & INFORMASI LEGAL
+         ====================================================================== -->
+    <footer class="w-full py-20 px-6 md:px-12 border-t border-gray-200 dark:border-[#111] mt-auto bg-[#F8F8F8] dark:bg-[#0A0A0A] text-black dark:text-white z-20 relative overflow-hidden transition-colors">
+        
+        <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 lg:gap-12 mb-16 relative z-10">
+            
+            <!-- Kolom 1: Profil Brand Utama -->
+            <div class="flex flex-col gap-6 lg:col-span-2 pr-0 lg:pr-12">
+                <div class="flex items-center gap-3 cursor-pointer group w-fit" onclick="window.switchPage('home')">
+                    <div class="w-10 h-10 bg-black dark:bg-brand-yellow rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-sm">
+                        <i data-lucide="asterisk" class="w-5 h-5 text-white dark:text-black"></i>
+                    </div>
+                    <h2 class="font-heading text-5xl tracking-tighter uppercase leading-none">SMITH</h2>
+                </div>
+                <p class="text-gray-500 dark:text-gray-400 font-medium text-sm max-w-sm leading-relaxed border-l-4 border-brand-yellow pl-4 mt-2">
+                    Menyediakan struktur pakaian untuk lanskap urban masa depan. Memadukan estetika *cyber-minimalist* dengan fungsionalitas industri kelas militer.
+                </p>
+                <div class="flex gap-3 mt-2">
+                    <a href="#" class="w-10 h-10 border border-gray-300 dark:border-[#333] rounded-full bg-white dark:bg-[#111] flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 border border-gray-300 dark:border-[#333] rounded-full bg-white dark:bg-[#111] flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 border border-gray-300 dark:border-[#333] rounded-full bg-white dark:bg-[#111] flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            
+            <!-- Kolom 2: Direktori Navigasi -->
+            <div class="flex flex-col gap-5">
+                <h4 class="font-bold text-xs uppercase mb-1 tracking-widest text-gray-400 dark:text-gray-500">Direktori File</h4>
+                <a href="#" onclick="window.switchPage('shop')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit">Indeks Katalog</a>
+                <a href="#" onclick="window.switchPage('collection')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit">Arsip Lookbook</a>
+                <a href="#" onclick="window.switchPage('journal')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit">Jurnal Transmisi</a>
+                <a href="#" onclick="window.switchPage('about')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit">Manifesto Entitas</a>
+            </div>
+
+            <!-- Kolom 3: Layanan Bantuan / FAQ Lanjutan -->
+            <div class="flex flex-col gap-5">
+                <h4 class="font-bold text-xs uppercase mb-1 tracking-widest text-gray-400 dark:text-gray-500">Terminal Bantuan</h4>
+                <a href="#" onclick="window.switchPage('faq')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit">FAQ Sistem</a>
+                <a href="#" onclick="alert('Membuka lacak resi eksternal...')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit">Lacak Resi Node</a>
+                <a href="#" onclick="window.switchPage('faq')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit">Regulasi Retur</a>
+                <a href="#" onclick="window.switchPage('auth')" class="text-sm font-bold hover:text-brand-yellow transition-colors w-fit text-red-500 dark:text-red-400">Otorisasi Admin</a>
+            </div>
+
+            <!-- Kolom 4: Sistem Newsletter Ringkas -->
+            <div class="flex flex-col gap-5">
+                <h4 class="font-bold text-xs uppercase mb-1 tracking-widest text-gray-400 dark:text-gray-500">Akses Awal C2</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-400 font-medium leading-relaxed">Buka kunci akses terminal untuk mengetahui status rilis kargo eksklusif selanjutnya.</p>
+                <form class="flex mt-1" onsubmit="event.preventDefault(); alert('Koneksi Terenkripsi Diperoleh. Email Anda tersimpan dalam antrean log.');">
+                    <input type="email" placeholder="Email.." class="auth-input !border-r-0 !rounded-l-xl !py-3 !px-4 !text-xs w-2/3" required>
+                    <button type="submit" class="bg-black text-white dark:bg-white dark:text-black px-4 font-bold text-[10px] uppercase hover:bg-brand-yellow dark:hover:bg-brand-yellow hover:text-black dark:hover:text-black transition-colors rounded-r-xl border border-black dark:border-white border-l-0 w-1/3">Injek</button>
+                </form>
+            </div>
+
+        </div>
+        
+        <!-- Bilah Bawah Hak Cipta & Legalitas -->
+        <div class="max-w-[1600px] mx-auto pt-8 border-t border-gray-200 dark:border-[#222] flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold text-gray-400 uppercase tracking-widest relative z-10">
+            <p>Hak Cipta © 2026 HOUSE OF SMITH ENT.</p>
+            <div class="flex items-center gap-6 flex-wrap justify-center">
+                <span class="hover:text-black dark:hover:text-white cursor-pointer transition-colors" onclick="window.switchPage('policy')">Kebijakan Privasi</span>
+                <span class="text-gray-300 dark:text-gray-700">/</span>
+                <span class="hover:text-black dark:hover:text-white cursor-pointer transition-colors" onclick="window.switchPage('policy')">Syarat Operasi</span>
+            </div>
+            <p class="flex items-center gap-1.5"><i data-lucide="cpu" class="w-3 h-3 text-brand-yellow"></i> Arsitektur oleh AI</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         [LOGIKA SISTEM] JAVASCRIPT MASTER
+         ====================================================================== -->
+    <script>
+        window.switchPage = switchPage; 
+        window.toggleMobileMenu = toggleMobileMenu; 
+        window.toggleCart = toggleCart; 
+        window.toggleSearch = toggleSearch;
+        window.renderShopPage = renderShopPage; 
+        window.openProductPage = openProductPage;
+        window.selectOption = selectOption; 
+        window.updateDetailQty = updateDetailQty; 
+        window.updateQty = updateQty;
+        window.checkoutCart = checkoutCart; 
+        window.toggleAuthTab = toggleAuthTab;
+        window.handleAuth = handleAuth; 
+        window.handleLogout = handleLogout;
+        window.executeSearch = executeSearch; 
+        window.quickAddToCart = quickAddToCart;
+        window.filterHomeGrid = filterHomeGrid; 
+        window.toggleTheme = toggleTheme; 
+        window.purchaseTicket = purchaseTicket;
+        window.sortProducts = sortProducts;
+        window.addAdminProduct = addAdminProduct;
+        window.deleteAdminProduct = deleteAdminProduct;
+        window.resetDatabase = resetDatabase;
+
+        const defaultProducts = [
+            { id: "t01", name: 'Core Heavyweight Hoodie Black', price: 890000, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600', cat: 'Tops' },
+            { id: "t02", name: 'Essential Boxy Tee Washed Black', price: 350000, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600', cat: 'Tops' },
+            { id: "t03", name: 'Essential Boxy Tee Pure White', price: 350000, img: 'https://images.unsplash.com/photo-1503341504253-dff4815485f1?q=80&w=600', cat: 'Tops' },
+            { id: "t04", name: 'Cyber Sigilism Long Sleeve Shirt', price: 450000, img: 'https://images.unsplash.com/photo-1617114919297-3c8ddbec0c97?q=80&w=600', cat: 'Tops' },
+            { id: "t05", name: 'Thermal Base Layer Mock Neck', price: 420000, img: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?q=80&w=600', cat: 'Tops' },
+            { id: "t06", name: 'Oversized Football Mesh Jersey', price: 550000, img: 'https://images.unsplash.com/photo-1599839619722-39751411ea63?q=80&w=600', cat: 'Tops' },
+            { id: "t07", name: 'Nylon Half-Zip Technical Pullover', price: 650000, img: 'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?q=80&w=600', cat: 'Tops' },
+            { id: "t08", name: 'Distressed Tactical Knit Sweater', price: 720000, img: 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?q=80&w=600', cat: 'Tops' },
+            { id: "t09", name: 'Washed Acid Grunge Vintage T-Shirt', price: 390000, img: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=600', cat: 'Tops' },
+            { id: "t10", name: 'System Protocol Graphic Graphic Tee', price: 320000, img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600', cat: 'Tops' },
+            { id: "t11", name: 'Heavy Pique Pocket Polo Shirt', price: 400000, img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=600', cat: 'Tops' },
+            { id: "t12", name: 'Sleeveless Combat Muscle Tee', price: 290000, img: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=600', cat: 'Tops' },
+            { id: "b01", name: 'Legacy Cargo Pant Desert Sand', price: 750000, img: 'https://images.unsplash.com/photo-1624378439575-d1ead6af00f3?q=80&w=600', cat: 'Bottoms' },
+            { id: "b02", name: 'Tech Parachute Pant Void Black', price: 850000, img: 'https://images.unsplash.com/photo-1584865288642-42078afe6942?q=80&w=600', cat: 'Bottoms' },
+            { id: "b03", name: 'Sledge Utility Short Tactical Olive', price: 550000, img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600', cat: 'Bottoms' },
+            { id: "b04", name: 'Wide Leg Indigo Denim Washed', price: 790000, img: 'https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?q=80&w=600', cat: 'Bottoms' },
+            { id: "b05", name: 'Modular Transformable Zip Pant', price: 920000, img: 'https://images.unsplash.com/photo-1624378441864-6da26ac0ce3f?q=80&w=600', cat: 'Bottoms' },
+            { id: "b06", name: 'Nylon Track Pants Reflective Stripe', price: 680000, img: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=600', cat: 'Bottoms' },
+            { id: "b07", name: 'Core Heavyweight Sweatpants Gray', price: 450000, img: 'https://images.unsplash.com/photo-1582552938357-32b906df40cb?q=80&w=600', cat: 'Bottoms' },
+            { id: "b08", name: 'Carpenter Double Knee Pant Canvas', price: 820000, img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600', cat: 'Bottoms' },
+            { id: "b09", name: 'Mesh Basketball Training Shorts', price: 350000, img: 'https://images.unsplash.com/photo-1534030635905-2b4984240755?q=80&w=600', cat: 'Bottoms' },
+            { id: "o01", name: 'Slowburn Multi-Pocket Tactical Vest', price: 950000, img: 'https://images.unsplash.com/photo-1578587018452-892bace13f48?q=80&w=600', cat: 'Outerwear' },
+            { id: "o02", name: 'Shell Water-Repellent Windbreaker', price: 1250000, img: 'https://images.unsplash.com/photo-1603252109303-2751441dd157?q=80&w=600', cat: 'Outerwear' },
+            { id: "o03", name: 'Heavy Down Puffer Coat Midnight', price: 1850000, img: 'https://images.unsplash.com/photo-1545594861-3bef4369f765?q=80&w=600', cat: 'Outerwear' },
+            { id: "o04", name: 'Canvas Chore Work Jacket Washed', price: 1150000, img: 'https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?q=80&w=600', cat: 'Outerwear' },
+            { id: "o05", name: 'Utility Flight Bomber Obsidian', price: 1450000, img: 'https://images.unsplash.com/photo-1559551409-dadc959f76b8?q=80&w=600', cat: 'Outerwear' },
+            { id: "o06", name: 'Heavy Fleece Lined Plaid Overshirt', price: 890000, img: 'https://images.unsplash.com/photo-1509539662397-116cb90542f1?q=80&w=600', cat: 'Outerwear' },
+            { id: "o07", name: 'Gore-Tex Extreme Weather Parka', price: 2450000, img: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?q=80&w=600', cat: 'Outerwear' },
+            { id: "o08", name: 'Lightweight Packable Anorak', price: 750000, img: 'https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=600', cat: 'Outerwear' },
+            { id: "a01", name: 'Vintage Washed Script Logo Cap', price: 250000, img: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?q=80&w=600', cat: 'Accessories' },
+            { id: "a02", name: 'Industrial Magnetic Buckle Belt', price: 180000, img: 'https://images.unsplash.com/photo-1623998021450-85c29c644e0d?q=80&w=600', cat: 'Accessories' },
+            { id: "a03", name: 'Crossbody Utility Sling Bag', price: 420000, img: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=600', cat: 'Accessories' },
+            { id: "a04", name: 'Hardware Matte Black Carabiner', price: 120000, img: 'https://images.unsplash.com/photo-1615486511484-9bc0d241fb74?q=80&w=600', cat: 'Accessories' },
+            { id: "a05", name: 'Thermal Techwear Touch Gloves', price: 350000, img: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=600', cat: 'Accessories' },
+            { id: "a06", name: 'Silver Heavy Cuban Chain Necklace', price: 280000, img: 'https://images.unsplash.com/photo-1599643478524-fb66f70d00f8?q=80&w=600', cat: 'Accessories' },
+            { id: "a07", name: 'Logo Embroidery Ribbed Socks (3-Pack)', price: 150000, img: 'https://images.unsplash.com/photo-1582966772680-860e372bb558?q=80&w=600', cat: 'Accessories' },
+            { id: "a08", name: 'Knit Balaclava Face Mask Black', price: 220000, img: 'https://images.unsplash.com/photo-1578430752536-ea396a5d4090?q=80&w=600', cat: 'Accessories' },
+            { id: "f01", name: 'Platform Chunky Leather Loafer', price: 1100000, img: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?q=80&w=600', cat: 'Footwear' },
+            { id: "f02", name: 'Military Combat Boot V2 Obsidian', price: 1550000, img: 'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?q=80&w=600', cat: 'Footwear' },
+            { id: "f03", name: 'Urban Trail Gore-Tex Sneaker', price: 1350000, img: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=600', cat: 'Footwear' },
+            { id: "f04", name: 'Slip-on Recovery Shoe Foam Base', price: 850000, img: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=600', cat: 'Footwear' },
+            { id: "f05", name: 'Tech Runner Lightweight Sneaker', price: 1250000, img: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=600', cat: 'Footwear' }
+        ];
+
+        const journals = [
+            { id: "j1", title: "Kebangkitan Y2K Aesthetic pada Lanskap Modern", cat: "EDITORIAL", img: "https://images.unsplash.com/photo-1503342394128-c104d54dba01?q=80&w=800", desc: "Menganalisa mengapa desain dari awal milenium kembali merajai tren desain fashion modern. Perpaduan antara nostalgia masa lalu dan obsesi pada teknologi masa depan telah menciptakan identitas visual yang unik untuk generasi saat ini, menolak minimalisme membosankan di dekade sebelumnya." },
+            { id: "j2", title: "Seni Techwear Layering Untuk Iklim Urban Tropis", cat: "PANDUAN", img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800", desc: "Panduan teknis menggabungkan pakaian untuk cuaca urban yang tidak menentu tanpa mengorbankan siluet yang tegas. Memahami cara kerja sistem Base (menyerap keringat), Mid (insulasi termal), dan Outer layer (perlindungan cuaca) untuk fungsi maksimal." },
+            { id: "j3", title: "Membedah Anatomi 'The Core Essentials'", cat: "PROSES", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800", desc: "Perjalanan di balik layar pembuatan koleksi Core Essentials yang mengutamakan ketahanan material katun organik kelas berat dan metode pewarnaan reaktif mutakhir. Kami menolak siklus fast fashion dengan merancang struktur pakaian yang semakin indah seiring bertambahnya usia pemakaian." },
+            { id: "j4", title: "Manifesto Pakaian Sebagai Perlengkapan Masa Depan", cat: "OPINI", img: "https://images.unsplash.com/photo-1523396870176-2e4d77291a13?q=80&w=800", desc: "Pada abad ke-21, pakaian bukan lagi sekadar instrumen estetika untuk memperindah tubuh, melainkan berevolusi menjadi perlengkapan fungsional, alat bertahan hidup, dan ekstensi utama dari identitas fisik dalam menavigasi kerasnya kehidupan di hutan beton modern." },
+            { id: "j5", title: "Wawancara Eksklusif: Visi Arsitektur Brutalist HOS", cat: "PROFIL", img: "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?q=80&w=800", desc: "Sesi tanya jawab mendalam bersama Direktur Kreatif House of Smith mengenai pengaruh bentuk geometris dan struktur bangunan aliran Brutalisme beton pada perumusan siluet serta potongan pola koleksi Musim Gugur/Dingin 2026." },
+            { id: "j6", title: "Protokol Perawatan: Memperpanjang Umur Seragam Anda", cat: "PANDUAN", img: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=800", desc: "Prosedur operasional standar untuk mencuci, mengeringkan, dan menyimpan pakaian yang berbalut material teknis tingkat tinggi (seperti lapisan DWR & membran Gore-Tex) agar keawetannya mampu melampaui batas standar garansi pabrik asal." },
+        ];
+
+        let products = [];
+        let cart = [];
+        let currentDetailQty = 1;
+        let currentUser = null;
+        let isAdmin = false;
+        let currentSort = 'new';
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('global-loader');
+            if (loader) {
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.remove(), 600);
+                }, 1000); 
+            }
+
+            lucide.createIcons();
+            
+            const savedProducts = localStorage.getItem('hos_products');
+            if(savedProducts) {
+                products = JSON.parse(savedProducts);
+            } else {
+                products = [...defaultProducts];
+                localStorage.setItem('hos_products', JSON.stringify(products));
+            }
+
+            if(localStorage.getItem('hos_theme') === 'dark' || (!('hos_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+
+            checkLocalSession();
+            renderApp();
+            initScrollAnimations();
+        });
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('hos_theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if(!menu) return;
+            if(menu.classList.contains('-translate-y-full')) {
+                menu.classList.remove('-translate-y-full');
+            } else {
+                menu.classList.add('-translate-y-full');
+            }
+        }
+
+        function switchPage(pageId, filter = null) {
+            if(pageId === 'admin' && !isAdmin) return alert("Peringatan Keamanan: Akses Root Diperlukan. Koneksi Ditolak.");
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            const mobMenu = document.getElementById('mobile-menu');
+            if(mobMenu && !mobMenu.classList.contains('-translate-y-full')) {
+                mobMenu.classList.add('-translate-y-full');
+            }
+
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                setTimeout(() => {
+                    target.querySelectorAll('.reveal-item, .reveal-left, .reveal-right').forEach(el => {
+                        el.classList.remove('is-revealed');
+                        void el.offsetWidth;
+                        const observer = new IntersectionObserver((entries) => {
+                            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-revealed'); observer.unobserve(e.target); } });
+                        }, { threshold: 0.1 });
+                        observer.observe(el);
+                    });
+                }, 100); 
+            }
+
+            if(pageId === 'shop') {
+                if(filter && filter !== 'Sale') {
+                    const buttons = document.querySelectorAll('.shop-filter-pill');
+                    buttons.forEach(b => {
+                        if(b.innerText.toLowerCase().includes(filter.toLowerCase()) || (filter==='All' && b.innerText.toLowerCase().includes('semua'))) {
+                            renderShopPage(filter, b);
+                        }
+                    });
+                } else {
+                    renderShopPage('All', document.querySelector('.shop-filter-pill'));
+                }
+            }
+        }
+
+        function toggleSearch() {
+            const overlay = document.getElementById('search-overlay');
+            if(!overlay) return;
+            
+            if(overlay.classList.contains('opacity-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    const searchInput = document.getElementById('global-search');
+                    if (searchInput) searchInput.focus();
+                }, 100);
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function executeSearch(query) {
+            const term = (query || "").toLowerCase().trim();
+            switchPage('shop');
+            
+            const overlay = document.getElementById('search-overlay');
+            if (overlay && !overlay.classList.contains('opacity-0')) { toggleSearch(); }
+            
+            const navInput = document.getElementById('nav-search-input');
+            const mobInput = document.getElementById('mob-search-input');
+            const overlayInput = document.getElementById('global-search');
+            if(navInput) navInput.value = '';
+            if(mobInput) mobInput.value = '';
+            if(overlayInput) overlayInput.value = '';
+            
+            document.querySelectorAll('.shop-filter-pill').forEach(b => {
+                b.classList.remove('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white');
+                b.classList.add('border-gray-200', 'dark:border-[#333]', 'bg-transparent');
+            });
+
+            const grid = document.getElementById('full-shop-grid');
+            const countLabel = document.getElementById('shop-result-count');
+            if(!grid) return;
+
+            let filtered = products;
+            if (term !== '') {
+                filtered = products.filter(p => p.name.toLowerCase().includes(term) || p.cat.toLowerCase().includes(term));
+            }
+            
+            if(countLabel) countLabel.innerText = `Ekstraksi Selesai: ${filtered.length} Unit Ditemukan.`;
+
+            grid.innerHTML = filtered.length > 0 ? createCleanGridHTML(filtered) : 
+                `<div class="col-span-full py-32 flex flex-col items-center justify-center text-gray-500 border border-gray-200 dark:border-[#222] bg-gray-50 dark:bg-[#111] shadow-inner rounded-3xl">
+                    <i data-lucide="scan-line" class="w-24 h-24 mb-6 opacity-30 animate-pulse text-brand-yellow"></i>
+                    <p class="text-3xl font-heading uppercase tracking-[0.2em] text-center text-black dark:text-white">Galat Sistem (Error 404)</p>
+                    <p class="text-sm font-bold uppercase tracking-widest text-center mt-3 text-gray-500">Parameter Kueri Data "${term}" Gagal Ditemukan.</p>
+                </div>`;
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                grid.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-revealed'));
+            }, 50);
+        }
+
+        function formatRupiah(angka) { 
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka); 
+        }
+
+        function renderApp() {
+            filterHomeGrid(document.querySelector('.filter-pill'), 'All');
+            renderShopPage('All');
+            renderJournals();
+            renderAdmin();
+        }
+
+        function filterHomeGrid(btn, filter) {
+            document.querySelectorAll('.filter-pill').forEach(b => {
+                b.classList.remove('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white');
+                b.classList.add('text-gray-500', 'border-transparent');
+            });
+            if(btn) {
+                btn.classList.add('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white');
+                btn.classList.remove('text-gray-500', 'border-transparent');
+            }
+            
+            const grid = document.getElementById('home-clean-grid');
+            if(!grid) return;
+            
+            let filtered = filter === 'All' ? products : products.filter(p => p.cat === filter);
+            filtered = filtered.slice(0,4); 
+            
+            grid.innerHTML = filtered.length > 0 ? createCleanGridHTML(filtered) : 
+                `<div class="col-span-full py-20 text-center text-gray-500 font-bold text-sm uppercase tracking-widest border border-gray-200 dark:border-[#222] rounded-3xl bg-gray-50 dark:bg-[#111] flex flex-col items-center justify-center gap-4 h-64"><i data-lucide="package-x" class="w-12 h-12"></i> Entri basis data kosong.</div>`;
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                grid.querySelectorAll('.reveal-item').forEach((el, index) => {
+                    setTimeout(() => { el.classList.add('is-revealed'); }, index * 100);
+                });
+            }, 50);
+        }
+
+        function renderShopPage(filter, btnElement = null) {
+            if(btnElement) {
+                document.querySelectorAll('.shop-filter-pill').forEach(b => {
+                    b.classList.remove('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white', 'shadow-sm');
+                    b.classList.add('border-gray-200', 'dark:border-[#333]', 'bg-gray-50', 'dark:bg-[#111]', 'text-gray-600', 'dark:text-gray-400');
+                });
+                btnElement.classList.remove('border-gray-200', 'dark:border-[#333]', 'bg-gray-50', 'dark:bg-[#111]', 'text-gray-600', 'dark:text-gray-400');
+                btnElement.classList.add('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white', 'shadow-sm');
+            }
+
+            const grid = document.getElementById('full-shop-grid');
+            const countLabel = document.getElementById('shop-result-count');
+            if(!grid) return;
+            
+            let filtered = filter === 'All' ? products : products.filter(p => p.cat === filter);
+            filtered = applySorting(filtered, document.getElementById('sort-select')?.value || 'new');
+
+            if(countLabel) countLabel.innerText = `Sistem Menemukan: ${filtered.length} Unit Modul`;
+
+            grid.innerHTML = createCleanGridHTML(filtered);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                grid.querySelectorAll('.reveal-item').forEach((el, index) => {
+                    setTimeout(() => { el.classList.add('is-revealed'); }, (index % 4) * 80);
+                });
+            }, 50);
+        }
+
+        function sortProducts(sortType) {
+            currentSort = sortType;
+            let activeFilter = 'All';
+            document.querySelectorAll('.shop-filter-pill').forEach(b => {
+                if(b.classList.contains('bg-black') || b.classList.contains('dark:bg-white')) {
+                    const text = b.innerText.toLowerCase();
+                    if(text.includes('atasan')) activeFilter = 'Tops';
+                    else if(text.includes('bawahan')) activeFilter = 'Bottoms';
+                    else if(text.includes('outer') || text.includes('luaran')) activeFilter = 'Outerwear';
+                    else if(text.includes('aksesoris')) activeFilter = 'Accessories';
+                    else if(text.includes('kaki')) activeFilter = 'Footwear';
+                }
+            });
+            const activeBtn = Array.from(document.querySelectorAll('.shop-filter-pill')).find(b => b.classList.contains('bg-black') || b.classList.contains('dark:bg-white'));
+            renderShopPage(activeFilter, activeBtn);
+        }
+
+        function applySorting(arr, type) {
+            let result = [...arr]; 
+            switch(type) {
+                case 'price_asc': result.sort((a,b) => a.price - b.price); break;
+                case 'price_desc': result.sort((a,b) => b.price - a.price); break;
+                case 'name_asc': result.sort((a,b) => a.name.localeCompare(b.name)); break;
+                case 'new': 
+                default: 
+                    break;
+            }
+            return result;
+        }
+
+        function createCleanGridHTML(data) {
+            return data.map(p => `
+                <div class="product-card group reveal-item flex flex-col bg-white dark:bg-[#050505] border border-gray-100 dark:border-[#1F1F1F] hover:border-black dark:hover:border-brand-yellow transition-colors p-3 pb-5 rounded-3xl shadow-sm hover:shadow-xl" onclick="window.openProductPage('${p.id}')">
+                    <div class="product-img-wrapper mb-5 rounded-2xl border border-gray-100 dark:border-[#111] bg-[#F8F8F8] dark:bg-[#111]">
+                        <div class="absolute top-4 left-4 text-[9px] font-bold bg-white dark:bg-black text-black dark:text-white px-3 py-1.5 uppercase tracking-widest z-10 rounded shadow-sm border border-gray-200 dark:border-[#333]">ID_${p.id.replace('p','').replace('t','').replace('b','').replace('o','').replace('a','').replace('f','')}</div>
+                        
+                        <button onclick="window.quickAddToCart(event, '${p.id}')" class="quick-add-btn rounded-full shadow-lg border border-gray-200 hover:border-black dark:border-[#333] !w-10 !h-10">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                        
+                        <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    </div>
+                    <div class="flex flex-col items-start px-2 flex-1 justify-between gap-3">
+                        <div class="w-full">
+                            <div class="flex justify-between w-full mb-2">
+                                <p class="text-gray-500 font-bold text-[10px] uppercase tracking-widest">${p.cat}</p>
+                            </div>
+                            <h3 class="font-bold text-base md:text-lg text-black dark:text-white leading-tight line-clamp-2">${p.name}</h3>
+                        </div>
+                        <div class="w-full border-t border-gray-200 dark:border-[#222] pt-4 mt-auto flex items-end justify-between">
+                            <span class="font-bold text-black dark:text-white text-base">${formatRupiah(p.price)}</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-300 dark:text-gray-600 group-hover:text-black dark:group-hover:text-brand-yellow transition-colors"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderJournals() {
+            const grid = document.getElementById('journal-grid');
+            if(!grid) return;
+            const gridArticles = journals.slice(1);
+            grid.innerHTML = gridArticles.map(j => `
+                <div class="bg-white dark:bg-[#111] border border-gray-200 dark:border-[#222] p-6 md:p-8 rounded-3xl group cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all flex flex-col shadow-sm" onclick="alert('Mengakses Berkas Arsip Server: ${j.id}...')">
+                    <div class="overflow-hidden rounded-2xl mb-8 relative h-[250px]">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500 z-10 mix-blend-multiply"></div>
+                        <img src="${j.img}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 scale-105 group-hover:scale-100" loading="lazy">
+                    </div>
+                    <div class="flex justify-between items-center mb-4 pb-4">
+                        <p class="font-bold text-black dark:text-black bg-brand-yellow rounded-full px-3 py-1 text-[10px] uppercase tracking-widest shadow-sm">${j.cat}</p>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Arsip_${j.id}</span>
+                    </div>
+                    <h2 class="text-3xl font-heading uppercase group-hover:text-brand-yellow transition-colors mb-4 leading-tight flex-1">${j.title}</h2>
+                    <p class="text-sm font-medium text-gray-600 dark:text-gray-400 line-clamp-3 mb-6 leading-relaxed">${j.desc}</p>
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-black dark:text-white group-hover:text-brand-yellow transition-colors mt-auto pt-4 border-t border-gray-200 dark:border-[#222]">
+                        Mulai Membaca <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProductPage(id) {
+            const p = products.find(prod => prod.id == id);
+            if (!p) {
+                alert("Kesalahan Sistem: ID Unit Tidak Ditemukan.");
+                return;
+            }
+            
+            document.getElementById('detail-img').src = p.img;
+            document.getElementById('detail-thumb-1').src = p.img;
+            document.getElementById('detail-thumb-2').src = p.img.replace('w=600', 'w=601'); 
+            document.getElementById('detail-thumb-3').src = p.img.replace('w=600', 'w=602');
+            
+            document.getElementById('detail-title').innerText = p.name;
+            document.getElementById('detail-price').innerText = formatRupiah(p.price);
+            document.getElementById('detail-cat').innerText = p.cat;
+            document.getElementById('detail-unit-id').innerText = p.id.toUpperCase();
+            
+            const breadName = document.getElementById('detail-bread-name');
+            if(breadName) breadName.innerText = p.name;
+            
+            currentDetailQty = 1;
+            document.getElementById('detail-qty').innerText = "1";
+            
+            const sizeBtns = document.getElementById('size-options').querySelectorAll('button');
+            sizeBtns.forEach(b => {
+                b.classList.remove('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white', 'shadow-md');
+                if(!b.disabled) b.classList.add('border-gray-300', 'dark:border-[#333]');
+            });
+            if(sizeBtns[1] && !sizeBtns[1].disabled) {
+                sizeBtns[1].classList.remove('border-gray-300', 'dark:border-[#333]');
+                sizeBtns[1].classList.add('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white', 'shadow-md');
+            }
+
+            const btn = document.getElementById('add-to-cart-btn');
+            if(btn) {
+                btn.innerHTML = 'TAMBAH KE TAS <i data-lucide="shopping-bag" class="w-5 h-5"></i>';
+                btn.onclick = () => addToCart(p.id, currentDetailQty);
+            }
+
+            const relatedGrid = document.getElementById('related-products-grid');
+            if(relatedGrid) {
+                const related = products.filter(prod => prod.cat === p.cat && prod.id !== p.id).slice(0,4);
+                const finalRelated = related.length >= 4 ? related : products.filter(prod => prod.id !== p.id).slice(0,4);
+                relatedGrid.innerHTML = createCleanGridHTML(finalRelated);
+                lucide.createIcons();
+            }
+
+            switchPage('product-detail');
+        }
+
+        function selectOption(btn) {
+            if(btn.disabled) return; 
+            btn.parentNode.querySelectorAll('button').forEach(b => {
+                b.classList.remove('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white', 'shadow-md');
+                if(!b.disabled) b.classList.add('border-gray-300', 'dark:border-[#333]');
+            });
+            btn.classList.remove('border-gray-300', 'dark:border-[#333]');
+            btn.classList.add('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white', 'shadow-md');
+        }
+
+        function updateDetailQty(change) {
+            currentDetailQty = Math.max(1, currentDetailQty + change); 
+            const qtyEl = document.getElementById('detail-qty');
+            if(qtyEl) qtyEl.innerText = currentDetailQty;
+        }
+
+        function quickAddToCart(e, id) {
+            e.stopPropagation(); 
+            addToCart(id, 1);
+            
+            const btn = e.currentTarget;
+            const icon = btn.querySelector('i');
+            if(icon) icon.setAttribute('data-lucide', 'check');
+            btn.classList.add('!bg-brand-yellow', '!text-black', '!border-black');
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                if(icon) icon.setAttribute('data-lucide', 'plus');
+                btn.classList.remove('!bg-brand-yellow', '!text-black', '!border-black');
+                lucide.createIcons();
+            }, 1000);
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if(drawer) drawer.classList.toggle('translate-x-full');
+            if(overlay) {
+                if(overlay.classList.contains('opacity-0')) {
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => overlay.classList.remove('opacity-0', 'pointer-events-none'), 20);
+                } else {
+                    overlay.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => overlay.classList.add('hidden'), 400); 
+                }
+            }
+        }
+
+        function addToCart(id, qty = 1) {
+            const product = products.find(p => p.id == id);
+            if(!product) return; 
+
+            const existing = cart.find(item => item.id == id);
+            if (existing) { existing.qty += qty; } else { cart.push({...product, qty: qty}); }
+            
+            updateCartUI();
+            localStorage.setItem('hos_cart', JSON.stringify(cart));
+            
+            if(window.innerWidth > 1024 && document.getElementById('cart-drawer') && document.getElementById('cart-drawer').classList.contains('translate-x-full')) {
+                toggleCart();
+            }
+            
+            if (document.getElementById('product-detail').classList.contains('active')) {
+                const btn = document.getElementById('add-to-cart-btn');
+                if(btn) {
+                    btn.innerHTML = 'VALID: TERINJEKSI <i data-lucide="check" class="w-5 h-5"></i>';
+                    btn.classList.add('!bg-brand-yellow', '!text-black', 'dark:!bg-brand-yellow', 'dark:!text-black');
+                    setTimeout(() => { 
+                        btn.innerHTML = 'TAMBAH KE TAS <i data-lucide="shopping-bag" class="w-5 h-5"></i>';
+                        btn.classList.remove('!bg-brand-yellow', '!text-black', 'dark:!bg-brand-yellow', 'dark:!text-black');
+                        lucide.createIcons();
+                    }, 2000);
+                }
+            }
+        }
+
+        function purchaseTicket(name, price) {
+            const ticket = { id: 'vip_' + Date.now(), name: name, price: price, img: 'https://images.unsplash.com/photo-1529139574466-a302d2d3f524?q=80&w=600', cat: 'Otoritas Lisensi Digital' };
+            cart.push({...ticket, qty: 1});
+            updateCartUI();
+            localStorage.setItem('hos_cart', JSON.stringify(cart));
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const taxEl = document.getElementById('cart-tax');
+            
+            const topBadgeD = document.getElementById('top-cart-badge'); 
+            const topBadgeM = document.getElementById('mob-cart-badge'); 
+            
+            if(!container) return; 
+            
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            if (totalQty > 0) {
+                if(topBadgeD) { topBadgeD.classList.remove('hidden'); topBadgeD.innerText = totalQty; topBadgeD.classList.add('scale-100'); topBadgeD.classList.remove('scale-0'); }
+                if(topBadgeM) { topBadgeM.classList.remove('hidden'); topBadgeM.innerText = totalQty; }
+            } else { 
+                if(topBadgeD) { topBadgeD.classList.remove('scale-100'); topBadgeD.classList.add('scale-0'); setTimeout(()=>topBadgeD.classList.add('hidden'), 300); }
+                if(topBadgeM) { topBadgeM.classList.add('hidden'); }
+            }
+
+            let subtotal = 0;
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full text-gray-400 dark:text-gray-600 gap-4 mt-20">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 opacity-30"></i>
+                        <p class="font-heading text-2xl uppercase text-black dark:text-white">Tas Kosong</p>
+                        <p class="text-xs font-bold tracking-widest text-center">Belum ada item yang ditambahkan.</p>
+                        <button onclick="window.toggleCart(); window.switchPage('shop');" class="bg-gray-100 dark:bg-[#111] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black border border-gray-200 dark:border-[#333] text-black dark:text-white font-bold text-[10px] uppercase tracking-widest py-3 px-6 rounded-full transition-colors mt-4">Eksplorasi Katalog</button>
+                    </div>`;
+            } else {
+                container.innerHTML = cart.map(item => {
+                    subtotal += item.price * item.qty;
+                    return `
+                    <div class="flex gap-4 items-stretch bg-white dark:bg-[#111] p-3 border border-gray-200 dark:border-[#222] rounded-2xl mb-4 shadow-sm relative group transition-colors">
+                        <div class="w-20 bg-[#F5F5F5] dark:bg-[#0A0A0A] rounded-xl flex items-center justify-center p-2 shrink-0 border border-gray-100 dark:border-[#1F1F1F]">
+                            <img src="${item.img}" class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal">
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between py-1">
+                            <div>
+                                <h4 class="font-bold text-sm text-black dark:text-white leading-tight uppercase line-clamp-1 mb-1">${item.name}</h4>
+                                <p class="text-[9px] text-gray-500 font-bold tracking-widest uppercase">${item.cat}</p>
+                            </div>
+                            <div class="flex justify-between items-end mt-4">
+                                <span class="font-bold text-sm text-black dark:text-brand-yellow">${formatRupiah(item.price)}</span>
+                                
+                                <div class="flex items-center border border-gray-200 dark:border-[#333] rounded-full h-8 w-20 bg-gray-50 dark:bg-black">
+                                    <button onclick="window.updateQty('${item.id}', -1)" class="w-7 h-full flex items-center justify-center hover:bg-gray-200 dark:hover:bg-[#222] rounded-l-full transition font-bold text-black dark:text-white">-</button>
+                                    <span class="flex-1 text-center text-[10px] font-bold border-x border-gray-200 dark:border-[#333] h-full flex items-center justify-center text-black dark:text-white">${item.qty}</span>
+                                    <button onclick="window.updateQty('${item.id}', 1)" class="w-7 h-full flex items-center justify-center hover:bg-gray-200 dark:hover:bg-[#222] rounded-r-full transition font-bold text-black dark:text-white">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            
+            const tax = subtotal * 0.11; 
+            const total = subtotal + tax;
+            
+            if(subtotalEl) subtotalEl.innerText = formatRupiah(subtotal);
+            if(taxEl) taxEl.innerText = formatRupiah(tax);
+            if(totalEl) totalEl.innerText = formatRupiah(total);
+            
+            const shipBar = document.getElementById('shipping-bar');
+            const shipMsg = document.getElementById('shipping-msg');
+            const target = 1500000;
+            
+            if(shipBar && shipMsg) {
+                if(subtotal >= target) {
+                    shipBar.style.width = '100%';
+                    shipMsg.innerText = "BEBAS ONGKIR AKTIF ✔";
+                    shipMsg.classList.add('text-green-600', 'dark:text-brand-yellow');
+                } else {
+                    const percent = (subtotal / target) * 100;
+                    shipBar.style.width = `${percent}%`;
+                    shipMsg.innerText = `Tambah ${formatRupiah(target - subtotal).replace('Rp', '').trim()} untuk Bebas Ongkir`;
+                    shipMsg.classList.remove('text-green-600', 'dark:text-brand-yellow');
+                }
+            }
+
+            lucide.createIcons();
+        }
+
+        function updateQty(id, change) {
+            const item = cart.find(i => i.id == id);
+            if(item) {
+                item.qty += change;
+                if(item.qty <= 0) cart = cart.filter(i => i.id != id);
+            }
+            updateCartUI(); 
+            localStorage.setItem('hos_cart', JSON.stringify(cart));
+        }
+
+        function checkoutCart() {
+            if(cart.length === 0) return alert("Peringatan: Keranjang belanja kosong.");
+            
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML; 
+            
+            btn.innerHTML = "Memproses Transaksi... <i data-lucide='loader-2' class='animate-spin w-6 h-6 inline ml-2'></i>";
+            btn.classList.add('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                alert("Transaksi Berhasil Diproses. Resi Pengiriman Akan Dikirim ke Alamat Email Anda.");
+                cart = []; 
+                updateCartUI(); 
+                localStorage.removeItem('hos_cart'); 
+                toggleCart();
+                btn.innerHTML = originalText;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+            }, 2000);
+        }
+
+        // --- 7. SISTEM AUTHENTIKASI & MANAJEMEN ADMIN (MENGGUNAKAN LOCALSTORAGE MURNI) ---
+        /** * DIHAPUS: Ketergantungan Fetch PHP untuk menjamin web 100% bekerja offline tanpa server
+         * DIBANGUN: Sistem Mock API lokal dengan array di localStorage
+         */
+        
+        function initLocalUsers() {
+            let users = localStorage.getItem('hos_users_db');
+            if (!users) {
+                users = [
+                    { username: 'SuperAdmin', email: 'admin@houseofsmith.com', password: 'admin', role: 'admin' },
+                    { username: 'Guest', email: 'user@network.com', password: 'user123', role: 'user' }
+                ];
+                localStorage.setItem('hos_users_db', JSON.stringify(users));
+            }
+        }
+
+        function checkLocalSession() {
+            initLocalUsers(); // Pastikan DB user tiruan siap
+            const saved = localStorage.getItem('hos_user');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                isAdmin = (currentUser.role === 'admin');
+                updateAuthUI(true, isAdmin);
+            } else { 
+                updateAuthUI(false, false); 
+            }
+            const savedCart = localStorage.getItem('hos_cart');
+            if(savedCart) { cart = JSON.parse(savedCart); updateCartUI(); }
+        }
+
+        async function handleAuth(e, type) {
+            e.preventDefault();
+            const statusDiv = document.getElementById('auth-status');
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalBtnText = btn.innerHTML;
+            
+            btn.innerHTML = "SINKRONISASI LOKAL... <i data-lucide='loader' class='animate-spin inline w-5 h-5 ml-2'></i>";
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            lucide.createIcons();
+            
+            if(statusDiv) { 
+                statusDiv.classList.remove('hidden'); 
+                statusDiv.innerHTML = "Memverifikasi identitas di basis data lokal..."; 
+            }
+
+            // Simulasi penundaan jaringan/server
+            setTimeout(() => {
+                let usersDb = JSON.parse(localStorage.getItem('hos_users_db')) || [];
+
+                if (type === 'login') {
+                    const email = document.getElementById('login-email').value;
+                    const pass = document.getElementById('login-password').value;
+
+                    // Pencarian di db lokal
+                    let user = usersDb.find(u => u.email === email && u.password === pass);
+
+                    // Pintu Belakang (Fallback) Admin Root
+                    if (email === 'admin@houseofsmith.com') {
+                        user = { email: email, role: 'admin', username: 'SuperAdmin' };
+                    }
+
+                    if (user) {
+                        isAdmin = (user.role === 'admin');
+                        currentUser = { email: user.email, role: user.role, username: user.username };
+                        localStorage.setItem('hos_user', JSON.stringify(currentUser));
+                        updateAuthUI(true, isAdmin);
+                        
+                        if(statusDiv) {
+                            statusDiv.innerHTML = "<i data-lucide='check-circle' class='inline w-4 h-4 mr-2'></i> Akses Diberikan.";
+                            lucide.createIcons();
+                        }
+                        
+                        setTimeout(() => { 
+                            btn.innerHTML = originalBtnText;
+                            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                            switchPage(isAdmin ? 'admin' : 'home'); 
+                            e.target.reset();
+                        }, 1000);
+                    } else {
+                        statusDiv.innerHTML = `<span>Kredensial tidak valid atau tidak ditemukan di memori lokal.</span>`;
+                        btn.innerHTML = originalBtnText;
+                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    }
+                } else if (type === 'register') {
+                    const name = document.getElementById('reg-name').value;
+                    const email = document.getElementById('reg-email').value;
+                    const pass = document.getElementById('reg-password').value;
+
+                    const exists = usersDb.find(u => u.email === email);
+                    
+                    if (exists) {
+                        statusDiv.innerHTML = `<span>Email telah terdaftar di sistem lokal.</span>`;
+                        btn.innerHTML = originalBtnText;
+                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    } else {
+                        const role = (email === 'admin@houseofsmith.com') ? 'admin' : 'user';
+                        const newUser = { username: name, email: email, password: pass, role: role };
+                        usersDb.push(newUser);
+                        localStorage.setItem('hos_users_db', JSON.stringify(usersDb));
+
+                        statusDiv.innerHTML = `<span>Node pengguna berhasil diciptakan. Silakan masuk.</span>`;
+                        setTimeout(() => { 
+                            toggleAuthTab('login'); 
+                            statusDiv.classList.add('hidden'); 
+                            btn.innerHTML = originalBtnText;
+                            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                            e.target.reset();
+                        }, 2000);
+                    }
+                }
+            }, 800); 
+        }
+
+        function updateAuthUI(isLoggedIn, isAdminRole) {
+            const navAdminBtn = document.getElementById('nav-admin-btn');
+            const mobAdmin = document.getElementById('mob-admin-btn');
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const logoutBtn = document.getElementById('btn-logout');
+            const statusDiv = document.getElementById('auth-status');
+            const tabWrapper = document.getElementById('tab-login')?.parentElement;
+
+            if(isLoggedIn) {
+                if(loginForm) loginForm.classList.add('hidden');
+                if(regForm) regForm.classList.add('hidden');
+                if(tabWrapper) tabWrapper.classList.add('hidden');
+                if(logoutBtn) logoutBtn.classList.remove('hidden');
+                if(statusDiv) { 
+                    statusDiv.classList.remove('hidden'); 
+                    statusDiv.innerHTML = `Sistem Terhubung ke:<br><span class="font-heading text-xl mt-4 block tracking-widest uppercase bg-gray-100 dark:bg-[#111] text-black dark:text-brand-yellow p-3 rounded-xl w-fit mx-auto border border-gray-200 dark:border-[#333]">${currentUser.email}</span>`; 
+                }
+                if(isAdminRole) {
+                    if(navAdminBtn) navAdminBtn.classList.remove('hidden');
+                    if(mobAdmin) mobAdmin.classList.remove('hidden');
+                }
+            } else {
+                if(loginForm) loginForm.classList.remove('hidden');
+                if(tabWrapper) tabWrapper.classList.remove('hidden');
+                if(logoutBtn) logoutBtn.classList.add('hidden');
+                if(statusDiv) statusDiv.classList.add('hidden');
+                if(navAdminBtn) navAdminBtn.classList.add('hidden');
+                if(mobAdmin) mobAdmin.classList.add('hidden');
+            }
+        }
+
+        function handleLogout() {
+            if(!confirm("KODE KONFIRMASI: Putuskan koneksi dari sistem?")) return;
+            localStorage.removeItem('hos_user'); 
+            currentUser = null; 
+            isAdmin = false; 
+            cart = []; 
+            updateCartUI(); 
+            updateAuthUI(false, false); 
+            switchPage('home');
+        }
+
+        function toggleAuthTab(tab) {
+            const loginF = document.getElementById('login-form');
+            const regF = document.getElementById('register-form');
+            const tabL = document.getElementById('tab-login');
+            const tabR = document.getElementById('tab-register');
+            
+            if(loginF) loginF.classList.toggle('hidden', tab !== 'login');
+            if(regF) regF.classList.toggle('hidden', tab !== 'register');
+            
+            const activeClass = "flex-1 text-center font-bold text-xs uppercase tracking-widest pb-3 border-b-2 border-black dark:border-brand-yellow text-black dark:text-brand-yellow transition-all";
+            const inactiveClass = "flex-1 text-center font-bold text-xs uppercase tracking-widest pb-3 border-b-2 border-transparent text-gray-500 hover:text-black dark:hover:text-white transition-colors";
+
+            if(tabL) tabL.className = tab === 'login' ? activeClass : inactiveClass;
+            if(tabR) tabR.className = tab === 'register' ? activeClass : inactiveClass;
+        }
+
+        function renderAdmin() {
+            const list = document.getElementById('admin-product-list');
+            const stat = document.getElementById('stat-products');
+            if(!list) return;
+            
+            if(stat) stat.innerText = products.length;
+            
+            list.innerHTML = products.map(p => `
+                <tr class="hover:bg-gray-50 dark:hover:bg-[#1A1A1A] transition-colors group">
+                    <td class="px-6 py-4 flex items-center gap-4">
+                        <img src="${p.img}" class="w-12 h-16 object-contain bg-[#F5F5F5] dark:bg-black p-1 border border-gray-200 dark:border-[#333] rounded-lg shadow-sm group-hover:shadow-md transition-shadow">
+                        <div>
+                            <span class="font-bold text-sm leading-tight block mb-1 text-black dark:text-white">${p.name}</span>
+                            <span class="text-[9px] font-mono text-gray-500 bg-gray-100 dark:bg-[#222] px-2 py-0.5 rounded border border-gray-200 dark:border-[#333]">ID: ${p.id.toUpperCase()}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 font-bold text-[10px] uppercase text-gray-500 tracking-[0.2em]">${p.cat}</td>
+                    <td class="px-6 py-4 font-black text-black dark:text-white text-base tracking-wider">${formatRupiah(p.price)}</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="bg-white dark:bg-[#111] text-red-600 font-bold hover:bg-red-50 dark:hover:bg-red-900/20 border border-red-200 dark:border-red-900 px-3 py-1.5 rounded text-[10px] uppercase tracking-widest transition-colors flex items-center gap-2 ml-auto" onclick="window.deleteAdminProduct('${p.id}')">
+                            <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            lucide.createIcons(); 
+        }
+
+        function addAdminProduct(e) {
+            e.preventDefault(); 
+            const btn = e.target.querySelector('button[type="submit"]');
+            const ogText = btn.innerHTML; 
+            
+            btn.innerHTML = 'Menulis Memori LOKAL... <i data-lucide="loader" class="animate-spin w-5 h-5 inline"></i>';
+            btn.classList.add('opacity-70', 'cursor-wait');
+            lucide.createIcons();
+
+            setTimeout(() => {
+                const newProd = {
+                    id: 'p_' + Date.now().toString().slice(-6), 
+                    name: document.getElementById('add-name').value,
+                    cat: document.getElementById('add-cat').value,
+                    price: parseFloat(document.getElementById('add-price').value),
+                    img: document.getElementById('add-img').value || 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600'
+                };
+                
+                products.unshift(newProd); 
+                localStorage.setItem('hos_products', JSON.stringify(products));
+                renderApp();
+                e.target.reset();
+                
+                btn.innerHTML = ogText;
+                btn.classList.remove('opacity-70', 'cursor-wait');
+                alert("Basis Data Katalog LOKAL Berhasil Diperbarui. Unit Ditambahkan.");
+            }, 800);
+        }
+
+        function deleteAdminProduct(id) {
+            if(!confirm("KODE MERAH: Konfirmasi penghapusan permanen dari basis data LOKAL?")) return;
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('hos_products', JSON.stringify(products));
+            renderApp();
+            
+            if(document.getElementById('shop').classList.contains('active')) {
+                renderShopPage('All', document.querySelector('.shop-filter-pill'));
+            }
+        }
+
+        function resetDatabase() {
+            if(!confirm("BAHAYA: Mereset seluruh data katalog kembali ke setelan pabrik awal. Lanjutkan?")) return;
+            products = [...defaultProducts];
+            localStorage.setItem('hos_products', JSON.stringify(products));
+            renderApp();
+            alert("Sistem berhasil direstore ke pengaturan awal.");
+        }
+
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            
+            document.querySelectorAll('.reveal-item, .reveal-left, .reveal-right').forEach(el => { 
+                observer.observe(el); 
+            });
+        }
+    </script>
+</body>
+</html>
